@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "claudehands",
+  "version": "${version}",
+  "name": "Claude Hands",
+  "description": "Let Claude play Minecraft for you. 100% client side. Mod Menu compatible.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.claudehands.ClaudeHands"],
+    "modmenu": ["com.claudehands.ModMenuIntegration"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": ">=26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
