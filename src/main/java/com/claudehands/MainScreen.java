@@ -32,57 +32,57 @@ public class MainScreen extends Screen {
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() { ClaudeHands.show(parent); }
 
-    <T extends AbstractWidget> T add(T wd) { ws.add(wd); return addRenderableWidget(wd); }
-    EditBox box(int bx, int by, int bw, int bh, String hint) {
-        EditBox e = new EditBox(font, bx, by, bw, bh, Component.literal(hint)); e.setHint(Component.literal(hint)); return add(e);
+    final List<AbstractWidget> gAct = new ArrayList<>(), gChat = new ArrayList<>(), gGuide = new ArrayList<>(), gSet = new ArrayList<>();
+    /** grp == null: always shown. Otherwise the widget only joins the screen while its tab is open. */
+    <T extends AbstractWidget> T add(T wd, List<AbstractWidget> grp) {
+        if (grp == null) { ws.add(wd); addRenderableWidget(wd); } else grp.add(wd);
+        return wd;
     }
-    Button btn(String label, int bx, int by, int bw, int bh, Button.OnPress p) {
-        return add(Button.builder(Component.literal(label), p).bounds(bx, by, bw, bh).build());
+    EditBox box(List<AbstractWidget> g, int bx, int by, int bw, int bh, String hint) {
+        EditBox e = new EditBox(font, bx, by, bw, bh, Component.literal(hint)); e.setHint(Component.literal(hint)); return add(e, g);
+    }
+    Button btn(List<AbstractWidget> g, String label, int bx, int by, int bw, int bh, Button.OnPress p) {
+        return add(Button.builder(Component.literal(label), p).bounds(bx, by, bw, bh).build(), g);
     }
 
     @Override
     protected void init() {
-        ws.clear(); rows.clear();
+        ws.clear(); rows.clear(); gAct.clear(); gChat.clear(); gGuide.clear(); gSet.clear();
         w = Math.min(width - 16, 520); h = Math.min(height - 16, 300); x = (width - w) / 2; y = (height - h) / 2;
         cx = x + 102; cy = y + 30; cw = w - 110; ch = h - 30 - 56;
         int by = y + h - 50;
-        for (int i = 0; i < TABS.length; i++) { final int ti = i; tabBtn[i] = btn(TABS[i], x + 8, y + 32 + i * 22, 84, 20, b -> setTab(ti)); }
-        btn("STOP", x + w - 52, y + 4, 44, 16, b -> Tasks.stopAll("button")).setMessage(Component.literal("STOP").withStyle(ChatFormatting.RED));
-        search = box(x + w - 204, y + 4, 148, 16, "Search actions...");
+        for (int i = 0; i < TABS.length; i++) { final int ti = i; tabBtn[i] = btn(null, TABS[i], x + 8, y + 32 + i * 22, 84, 20, b -> setTab(ti)); }
+        btn(null, "STOP", x + w - 52, y + 4, 44, 16, b -> Tasks.stopAll("button")).setMessage(Component.literal("STOP").withStyle(ChatFormatting.RED));
+        search = box(gAct, x + w - 204, y + 4, 148, 16, "Search actions...");
         search.setResponder(s -> { scroll = 0; filter(); buildRows(); });
-        // action bottom bar
-        desc = add(new MultiLineTextWidget(cx, by, Component.literal(""), font)); desc.setMaxWidth(cw - 176);
-        amount = box(x + w - 168, by + 14, 56, 16, "endless"); amount.setValue("16");
-        run = btn("RUN", x + w - 108, by + 13, 100, 18, b -> runSel());
-        // chat
-        chatLog = add(new MultiLineTextWidget(cx + 6, cy + 6, Component.literal(""), font)); chatLog.setMaxWidth(cw - 12);
-        chatIn = box(cx, by + 13, cw - 84, 18, "Ask Claude or give it a goal..."); chatIn.setMaxLength(300);
-        send = btn("SEND", x + w - 84, by + 13, 76, 18, b -> send());
-        // guide
-        guide = add(new MultiLineTextWidget(cx + 6, cy + 6, Component.literal(GUIDE), font)); guide.setMaxWidth(cw - 14);
-        // settings
-        key = box(cx, cy + 18, cw - 4, 18, "sk-ant-..."); key.setMaxLength(200); key.setValue(Cfg.I.apiKey);
-        model = box(cx, cy + 58, cw - 4, 18, "claude-haiku-5-5"); model.setValue(Cfg.I.model);
-        panic = box(cx, cy + 98, 56, 18, "6"); panic.setValue("" + Cfg.I.panicHealth);
-        eat = btn("", cx + 66, cy + 98, 120, 18, b -> { Cfg.I.autoEat = !Cfg.I.autoEat; setTab(tab); });
-        save = btn("SAVE SETTINGS", cx, cy + 128, 120, 18, b -> {
+        desc = add(new MultiLineTextWidget(cx, by, Component.literal(""), font), gAct); desc.setMaxWidth(cw - 176);
+        amount = box(gAct, x + w - 168, by + 14, 56, 16, "endless"); amount.setValue("16");
+        run = btn(gAct, "RUN", x + w - 108, by + 13, 100, 18, b -> runSel());
+        chatLog = add(new MultiLineTextWidget(cx + 6, cy + 6, Component.literal(""), font), gChat); chatLog.setMaxWidth(cw - 12);
+        chatIn = box(gChat, cx, by + 13, cw - 84, 18, "Ask Claude or give it a goal..."); chatIn.setMaxLength(300);
+        send = btn(gChat, "SEND", x + w - 84, by + 13, 76, 18, b -> send());
+        guide = add(new MultiLineTextWidget(cx + 6, cy + 6, Component.literal(GUIDE), font), gGuide); guide.setMaxWidth(cw - 14);
+        key = box(gSet, cx, cy + 18, cw - 4, 18, "sk-ant-..."); key.setMaxLength(200); key.setValue(Cfg.I.apiKey);
+        model = box(gSet, cx, cy + 58, cw - 4, 18, "claude-haiku-5-5"); model.setValue(Cfg.I.model);
+        panic = box(gSet, cx, cy + 98, 56, 18, "6"); panic.setValue("" + Cfg.I.panicHealth);
+        eat = btn(gSet, "", cx + 66, cy + 98, 120, 18, b -> { Cfg.I.autoEat = !Cfg.I.autoEat; b.setMessage(Component.literal("Auto-eat: " + (Cfg.I.autoEat ? "ON" : "OFF"))); });
+        save = btn(gSet, "SAVE SETTINGS", cx, cy + 128, 120, 18, b -> {
             Cfg.I.apiKey = key.getValue().trim(); Cfg.I.model = model.getValue().trim().isEmpty() ? "claude-haiku-5-5" : model.getValue().trim();
             try { Cfg.I.panicHealth = Integer.parseInt(panic.getValue().trim()); } catch (Exception ignored) {}
             Cfg.save(); Brain.log("# Settings saved");
         });
         note = add(new MultiLineTextWidget(cx, cy + 154, Component.literal(
-                "The key is saved as plain text in config/claudehands.json. Chat uses your Anthropic API (billed per use, separate from a claude.ai plan). The action tabs never call the API, so they are free. Only use this on servers that allow automation."), font));
+                "The key is saved as plain text in config/claudehands.json. Chat uses your Anthropic API (billed per use, separate from a claude.ai plan). The action tabs never call the API, so they are free. Only use this on servers that allow automation."), font), gSet);
         note.setMaxWidth(cw - 8);
         setTab(tab);
     }
 
     void setTab(int t) {
-        tab = t; scroll = 0; sel = null; filter();
-        boolean list = tab >= 1 && tab <= 5;
-        search.visible = amount.visible = run.visible = desc.visible = list;
-        chatIn.visible = send.visible = chatLog.visible = tab == 0;
-        guide.visible = tab == 6;
-        key.visible = model.visible = panic.visible = eat.visible = save.visible = note.visible = tab == 7;
+        tab = t; scroll = 0; sel = null;
+        for (List<AbstractWidget> g : List.of(gAct, gChat, gGuide, gSet)) for (AbstractWidget wd : g) { ws.remove(wd); removeWidget(wd); }
+        List<AbstractWidget> cur = tab >= 1 && tab <= 5 ? gAct : tab == 0 ? gChat : tab == 6 ? gGuide : gSet;
+        for (AbstractWidget wd : cur) { ws.add(wd); addRenderableWidget(wd); }
+        filter();
         eat.setMessage(Component.literal("Auto-eat: " + (Cfg.I.autoEat ? "ON" : "OFF")));
         for (int i = 0; i < TABS.length; i++)
             tabBtn[i].setMessage(i == tab ? Component.literal("> " + TABS[i]).withStyle(ChatFormatting.AQUA) : Component.literal(TABS[i]));
@@ -182,7 +182,7 @@ public class MainScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+    public void extractRenderState(GuiGraphicsExtractor g) {
         long t = System.currentTimeMillis();
         int accent = (((int) (150 + 90 * Math.sin(t / 400.0))) << 24) | 0x00E5FF;
         g.fill(0, 0, width, height, 0xCC04060C);
@@ -217,8 +217,8 @@ public class MainScreen extends Screen {
         else if (tab == 7) {
             tx(g, "ANTHROPIC API KEY", cx, cy + 6, CYAN); tx(g, "MODEL", cx, cy + 46, CYAN); tx(g, "PANIC STOP AT HP (20 = full)", cx, cy + 86, CYAN);
         }
-        for (AbstractWidget wd : ws) wd.extractRenderState(g, mx, my, pt);
-        for (AbstractWidget wd : rows) wd.extractRenderState(g, mx, my, pt);
+        for (AbstractWidget wd : ws) wd.extractRenderState(g);
+        for (AbstractWidget wd : rows) wd.extractRenderState(g);
     }
 
     @Override
