@@ -15,7 +15,9 @@ import java.util.List;
 
 /** Settings-style layout: sidebar tabs on the left, option list on the right, details + RUN at the bottom. */
 public class MainScreen extends Screen {
-    static final int CYAN = 0xFF00E5FF, MAG = 0xFFB04CFF, TXT = 0xFFD8E6FF, DIM = 0xFF6B7A99;
+    static final int TXT = 0xFFD8E6FF, DIM = 0xFF6B7A99;
+    int acc = 0xFF00E5FF, acc2 = 0xFFB04CFF, bgc = 0xFF0A0E1A;
+    EditBox radius; Button prov;
     static final String[] TABS = {"Chat", "Blocks", "Wood", "Ores", "Mobs", "Utility", "Guide", "Settings"};
     record L(String s, int c) {}
 
@@ -28,7 +30,7 @@ public class MainScreen extends Screen {
     final List<AbstractWidget> ws = new ArrayList<>(), rows = new ArrayList<>();
     final List<Actions.Act> view = new ArrayList<>();
 
-    public MainScreen(Screen parent) { super(Component.literal("Claude Hands")); this.parent = parent; }
+    public MainScreen(Screen parent) { super(Component.literal("AI Hands")); this.parent = parent; }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() { ClaudeHands.show(parent); }
 
@@ -53,28 +55,49 @@ public class MainScreen extends Screen {
         int by = y + h - 50;
         for (int i = 0; i < TABS.length; i++) { final int ti = i; tabBtn[i] = btn(null, TABS[i], x + 8, y + 32 + i * 22, 84, 20, b -> setTab(ti)); }
         btn(null, "STOP", x + w - 52, y + 4, 44, 16, b -> Tasks.stopAll("button")).setMessage(Component.literal("STOP").withStyle(ChatFormatting.RED));
+        prov = btn(null, "", x + 100, y + 4, 150, 16, b -> cycleProvider());
         search = box(gAct, x + w - 204, y + 4, 148, 16, "Search actions...");
         search.setResponder(s -> { scroll = 0; filter(); buildRows(); });
         desc = add(new MultiLineTextWidget(cx, by, Component.literal(""), font), gAct); desc.setMaxWidth(cw - 176);
         amount = box(gAct, x + w - 168, by + 14, 56, 16, "endless"); amount.setValue("16");
         run = btn(gAct, "RUN", x + w - 108, by + 13, 100, 18, b -> runSel());
         chatLog = add(new MultiLineTextWidget(cx + 6, cy + 6, Component.literal(""), font), gChat); chatLog.setMaxWidth(cw - 12);
-        chatIn = box(gChat, cx, by + 13, cw - 84, 18, "Ask Claude or give it a goal..."); chatIn.setMaxLength(300);
+        chatIn = box(gChat, cx, by + 13, cw - 84, 18, "Ask the AI or give it a goal..."); chatIn.setMaxLength(300);
         send = btn(gChat, "SEND", x + w - 84, by + 13, 76, 18, b -> send());
         guide = add(new MultiLineTextWidget(cx + 6, cy + 6, Component.literal(GUIDE), font), gGuide); guide.setMaxWidth(cw - 14);
-        key = box(gSet, cx, cy + 18, cw - 4, 18, "sk-ant-..."); key.setMaxLength(200); key.setValue(Cfg.I.apiKey);
-        model = box(gSet, cx, cy + 58, cw - 4, 18, "claude-haiku-5-5"); model.setValue(Cfg.I.model);
-        panic = box(gSet, cx, cy + 98, 56, 18, "6"); panic.setValue("" + Cfg.I.panicHealth);
-        eat = btn(gSet, "", cx + 66, cy + 98, 120, 18, b -> { Cfg.I.autoEat = !Cfg.I.autoEat; b.setMessage(Component.literal("Auto-eat: " + (Cfg.I.autoEat ? "ON" : "OFF"))); });
-        save = btn(gSet, "SAVE SETTINGS", cx, cy + 128, 120, 18, b -> {
-            Cfg.I.apiKey = key.getValue().trim(); Cfg.I.model = model.getValue().trim().isEmpty() ? "claude-haiku-5-5" : model.getValue().trim();
-            try { Cfg.I.panicHealth = Integer.parseInt(panic.getValue().trim()); } catch (Exception ignored) {}
-            Cfg.save(); Brain.log("# Settings saved");
-        });
-        note = add(new MultiLineTextWidget(cx, cy + 154, Component.literal(
-                "The key is saved as plain text in config/claudehands.json. Chat uses your Anthropic API (billed per use, separate from a claude.ai plan). The action tabs never call the API, so they are free. Only use this on servers that allow automation."), font), gSet);
-        note.setMaxWidth(cw - 8);
-        setTab(tab);
+        key = box(gSet, cx, cy + 14, cw - 4, 18, "paste your API key here"); key.setMaxLength(300);
+        model = box(gSet, cx, cy + 46, cw - 4, 18, "model name");
+        panic = box(gSet, cx, cy + 78, 56, 18, "6");
+        eat = btn(gSet, "", cx + 62, cy + 78, 120, 18, b -> { Cfg.I.autoEat = !Cfg.I.autoEat; b.setMessage(Component.literal("Auto-eat: " + (Cfg.I.autoEat ? "ON" : "OFF"))); });
+        radius = box(gSet, cx + 190, cy + 78, 70, 18, "0");
+        save = btn(gSet, "SAVE SETTINGS", cx, cy + 106, 130, 18, b -> { storeSettings(); Cfg.save(); Brain.log("# Settings saved"); });
+        note = add(new MultiLineTextWidget(cx, cy + 132, Component.literal(""), font), gSet); note.setMaxWidth(cw - 8);
+        loadSettings(); applyTheme(); setTab(tab);
+    }
+
+    void storeSettings() {
+        String id = Cfg.I.provider;
+        Cfg.I.keys.put(id, key.getValue().trim()); Cfg.I.models.put(id, model.getValue().trim());
+        try { Cfg.I.panicHealth = Integer.parseInt(panic.getValue().trim()); } catch (Exception ignored) {}
+        try { Cfg.I.searchRadius = Math.max(0, Integer.parseInt(radius.getValue().trim())); } catch (Exception ignored) {}
+    }
+    void loadSettings() {
+        key.setValue(Cfg.I.key()); model.setValue(Cfg.I.model());
+        panic.setValue("" + Cfg.I.panicHealth); radius.setValue("" + Cfg.I.searchRadius);
+    }
+    void cycleProvider() {
+        storeSettings(); Cfg.I.provider = Providers.next(Cfg.I.provider).id(); Cfg.save();
+        loadSettings(); applyTheme(); logKey = "";
+    }
+    void applyTheme() {
+        Providers.P p = Providers.get(Cfg.I.provider);
+        acc = p.accent(); acc2 = p.accent2(); bgc = p.bg();
+        prov.setMessage(Component.literal("AI: " + p.name() + (p.free() ? " (FREE)" : " (paid)")));
+        note.setMessage(Component.literal(p.name() + ": " + p.note() + " Get a key at " + p.signup() + ". Chat uses your key; the action tabs never use AI and are always free. Only use this on servers that allow automation."));
+    }
+    static int mix(int a, int b, float t) {
+        int r = (int) (((a >> 16) & 255) * (1 - t) + ((b >> 16) & 255) * t), gr = (int) (((a >> 8) & 255) * (1 - t) + ((b >> 8) & 255) * t), bl = (int) ((a & 255) * (1 - t) + (b & 255) * t);
+        return 0xFF000000 | (r << 16) | (gr << 8) | bl;
     }
 
     void setTab(int t) {
@@ -132,10 +155,10 @@ public class MainScreen extends Screen {
     }
 
     static final String GUIDE = "WHAT IS THIS?\nYou stay in control of your own player. Claude Hands walks, mines and fights for you using the game's normal controls, client side only.\n\n"
-            + "CHAT: type a goal like 'get me 3 stacks of oak logs'. Claude picks steps, the mod runs them, then Claude sees the result and your inventory and continues. Uses your API key.\n\n"
+            + "AI BUTTON (top bar): switches between Gemini, Groq and OpenRouter (free tiers) and GPT, Grok and Claude (paid). The whole menu changes color per AI, and each AI keeps its own key.\n\nCHAT: type a goal like 'get me 3 stacks of oak logs'. The AI picks steps, the mod runs them, then the AI sees the result and your inventory and continues.\n\n"
             + "BLOCKS / WOOD / ORES / MOBS / UTILITY: pick an action, set Amount, press RUN. No AI, no cost. Blank Amount = endless.\n\n"
             + "SAFETY: STOP button, J key, low-health auto stop, auto-eat, never digs into water or lava, never breaks chests or furnaces.\n\n"
-            + "LIMITS: no crafting, smelting or building. Only uses tools in your hotbar. Servers with anti-cheat may flag it.\n\nKEYS: K opens this menu, J = emergency stop.";
+            + "LIMITS: no crafting, smelting or building. Only uses tools in your hotbar. Servers with anti-cheat may flag it.\n\nSEARCH DISTANCE (Settings): how far to look for blocks and mobs. 0 = infinite, looks through every loaded chunk.\n\nKEYS: K opens this menu, J = emergency stop.";
 
     void runSel() {
         if (sel == null) { Brain.log("! Pick an action in the list first."); return; }
@@ -171,8 +194,8 @@ public class MainScreen extends Screen {
         String k = Brain.LOG.size() + ":" + (Brain.LOG.isEmpty() ? 0 : Brain.LOG.get(Brain.LOG.size() - 1).hashCode()) + ":" + chatScroll;
         if (k.equals(logKey)) return; logKey = k;
         List<L> lines = new ArrayList<>();
-        if (Brain.LOG.isEmpty()) wrap("Tell me a goal: 'get me 3 stacks of oak logs', 'mine diamonds until I say stop', 'hunt cows'. Open the Guide tab to see what everything does.", cw - 24, DIM, lines);
-        for (String s : Brain.LOG) wrap(s, cw - 24, s.startsWith("You:") ? 0xE0B0FF : s.startsWith("Claude:") ? 0x00E5FF : s.startsWith("!") ? 0xFF4D6A : 0x8A9AB8, lines);
+        if (Brain.LOG.isEmpty()) wrap("Tell the AI a goal: 'get me 3 stacks of oak logs', 'mine diamonds until I say stop', 'hunt cows'. Open the Guide tab to see what everything does.", cw - 24, DIM, lines);
+        for (String s : Brain.LOG) wrap(s, cw - 24, s.startsWith("You:") ? 0xE0B0FF : (s.startsWith("Claude:") || s.startsWith("AI:")) ? (acc & 0xFFFFFF) : s.startsWith("!") ? 0xFF4D6A : 0x8A9AB8, lines);
         int rowsC = (ch - 12) / 10, n = lines.size();
         chatScroll = Math.max(0, Math.min(chatScroll, Math.max(0, n - rowsC)));
         int start = Math.max(0, n - rowsC - chatScroll);
@@ -184,38 +207,39 @@ public class MainScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g) {
         long t = System.currentTimeMillis();
-        int accent = (((int) (150 + 90 * Math.sin(t / 400.0))) << 24) | 0x00E5FF;
+        int accent = (((int) (150 + 90 * Math.sin(t / 400.0))) << 24) | (acc & 0xFFFFFF);
         g.fill(0, 0, width, height, 0xCC04060C);
-        g.fill(x, y, x + w, y + h, 0xFF0A0E1A);
-        for (int i = 0; i < 24; i++) g.fill(x, y + i, x + w, y + i + 1, 0xFF000000 | ((0x1B - i / 2) << 16) | (0x10 << 8) | (0x3A - i));
+        g.fill(x, y, x + w, y + h, bgc);
+        for (int i = 0; i < 24; i++) g.fill(x, y + i, x + w, y + i + 1, mix(mix(bgc, acc2, 0.35f), bgc, i / 24f));
         g.fill(x, y + 24, x + w, y + 25, accent);
-        g.fill(x, y + 25, x + 98, y + h, 0xFF0D1324); g.fill(x + 98, y + 25, x + 99, y + h, 0xFF1B2B4A);
-        g.fill(x + 99, y + 25, x + w, y + h, 0xFF0F1526);
-        g.fill(x + 99, y + h - 56, x + w, y + h, 0xFF0B1020); g.fill(x + 99, y + h - 56, x + w, y + h - 55, 0xFF1B2B4A);
-        int sy = y + (int) ((t / 25) % h); g.fill(x, sy, x + w, sy + 1, 0x2200E5FF);
+        g.fill(x, y + 25, x + 98, y + h, mix(bgc, 0xFF000000, 0.25f)); g.fill(x + 98, y + 25, x + 99, y + h, mix(bgc, acc, 0.25f));
+        g.fill(x + 99, y + 25, x + w, y + h, mix(bgc, 0xFFFFFFFF, 0.04f));
+        g.fill(x + 99, y + h - 56, x + w, y + h, mix(bgc, 0xFF000000, 0.3f)); g.fill(x + 99, y + h - 56, x + w, y + h - 55, mix(bgc, acc, 0.25f));
+        int sy = y + (int) ((t / 25) % h); g.fill(x, sy, x + w, sy + 1, 0x22000000 | (acc & 0xFFFFFF));
         frame(g, x, y, w, h, accent);
-        tx(g, "CLAUDE HANDS", x + 9, y + 9, MAG); tx(g, "CLAUDE HANDS", x + 8, y + 8, CYAN);
+        tx(g, "AI HANDS", x + 9, y + 9, acc2); tx(g, "AI HANDS", x + 8, y + 8, acc);
 
         // sidebar status
         String s = Tasks.status(); boolean idle = s.equals("Idle");
-        tx(g, idle ? (Brain.thinking ? "THINKING" : "IDLE") : "RUNNING", x + 8, y + h - 34, idle ? DIM : CYAN);
+        tx(g, idle ? (Brain.thinking ? "THINKING" : "IDLE") : "RUNNING", x + 8, y + h - 34, idle ? DIM : acc);
         tx(g, font.plainSubstrByWidth(idle ? "ready" : s, 84), x + 8, y + h - 22, TXT);
         tx(g, "K menu   J stop", x + 8, y + h - 11, DIM);
 
         // content header + extras per tab
         if (tab >= 1 && tab <= 5) {
-            tx(g, TABS[tab].toUpperCase() + "  (" + view.size() + ")", cx, cy + 4, CYAN);
+            tx(g, TABS[tab].toUpperCase() + "  (" + view.size() + ")", cx, cy + 4, acc);
             g.fill(cx, cy + 14, cx + cw - 12, cy + 15, 0xFF1B2B4A);
             if (view.size() > rowsN && rowsN > 0) {
                 int th = Math.max(12, rowsN * rowsN * 20 / view.size()), area = rowsN * 20 - th;
                 int tp = cy + 18 + (int) (area * (scroll / (double) (view.size() - rowsN)));
-                g.fill(x + w - 8, cy + 18, x + w - 6, cy + 18 + rowsN * 20, 0xFF16213A); g.fill(x + w - 8, tp, x + w - 6, tp + th, CYAN);
+                g.fill(x + w - 8, cy + 18, x + w - 6, cy + 18 + rowsN * 20, 0xFF16213A); g.fill(x + w - 8, tp, x + w - 6, tp + th, acc);
             }
             tx(g, "Amount", x + w - 168, y + h - 50 + 3, DIM);
         } else if (tab == 0) { updateChat(); g.fill(cx, cy, cx + cw - 4, cy + ch, 0xFF060912); frame(g, cx, cy, cw - 4, ch, 0xFF1B2B4A); }
-        else if (tab == 6) { tx(g, "GUIDE", cx, cy - 22 + 4, CYAN); }
+        else if (tab == 6) { tx(g, "GUIDE", cx, cy - 22 + 4, acc); }
         else if (tab == 7) {
-            tx(g, "ANTHROPIC API KEY", cx, cy + 6, CYAN); tx(g, "MODEL", cx, cy + 46, CYAN); tx(g, "PANIC STOP AT HP (20 = full)", cx, cy + 86, CYAN);
+            tx(g, Providers.get(Cfg.I.provider).name().toUpperCase() + " API KEY", cx, cy + 4, acc); tx(g, "MODEL", cx, cy + 36, acc);
+            tx(g, "PANIC STOP AT HP", cx, cy + 68, acc); tx(g, "SEARCH DISTANCE (0 = infinite)", cx + 190, cy + 68, acc);
         }
         for (AbstractWidget wd : ws) wd.extractRenderState(g);
         for (AbstractWidget wd : rows) wd.extractRenderState(g);

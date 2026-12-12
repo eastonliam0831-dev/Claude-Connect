@@ -84,11 +84,49 @@ public class Tasks {
     }
 
     // ---------- tasks ----------
+    /** Time-sliced nearest-block search over loaded chunks (radius 0 = every loaded chunk). */
+    static final class Scan {
+        static List<int[]> OFFS;
+        final int pcx, pcz, px, py, pz, rc, yMin, yMax; int i; BlockPos best; double bd = 1e18;
+        Scan(int radius) {
+            BlockPos p = mc.player.blockPosition(); px = p.getX(); py = p.getY(); pz = p.getZ(); pcx = px >> 4; pcz = pz >> 4;
+            rc = radius <= 0 ? 96 : Math.min(96, (radius + 15) / 16);
+            int vy = radius <= 0 ? 400 : Math.max(16, radius);
+            yMin = Math.max(-64, py - vy); yMax = Math.min(320, py + vy);
+            if (OFFS == null) {
+                ArrayList<int[]> l = new ArrayList<>();
+                for (int dx = -96; dx <= 96; dx++) for (int dz = -96; dz <= 96; dz++) l.add(new int[]{dx, dz});
+                l.sort(Comparator.comparingInt(o -> o[0] * o[0] + o[1] * o[1]));
+                OFFS = l;
+            }
+        }
+        boolean step(Predicate<BlockState> m, Set<Long> bad) {
+            int budget = 4;
+            while (i < OFFS.size() && budget > 0) {
+                int[] o = OFFS.get(i); int d2 = o[0] * o[0] + o[1] * o[1];
+                if (d2 > rc * rc) { i = OFFS.size(); break; }
+                if (best != null) { double lb = Math.max(0, Math.sqrt(d2) - 1.5) * 16; if (lb * lb > bd) { i = OFFS.size(); break; } }
+                i++;
+                int cx = pcx + o[0], cz = pcz + o[1];
+                if (!mc.level.hasChunk(cx, cz)) continue;
+                budget--;
+                BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
+                for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = yMin; y <= yMax; y++) {
+                    mp.set((cx << 4) + x, y, (cz << 4) + z);
+                    if (!m.test(mc.level.getBlockState(mp)) || bad.contains(mp.asLong())) continue;
+                    double ddx = mp.getX() - px, ddz = mp.getZ() - pz, ddy = y - py, d = ddx * ddx + ddz * ddz + ddy * ddy * 2;
+                    if (d < bd) { bd = d; best = mp.immutable(); }
+                }
+            }
+            return i >= OFFS.size();
+        }
+    }
+
     /** Find + mine blocks matching a predicate. Walks, digs through obstacles, collects drops, explores when nothing is near. */
     public static class Gather extends Task {
         final Predicate<BlockState> m; final int need; final String label; final Integer oreY;
         int got, scanCd, legs, collect, tgtTicks, replans; boolean mining, init; double bearing;
-        BlockPos tgt; final Nav.Walker w = new Nav.Walker(), cw = new Nav.Walker(); final Set<Long> bad = new HashSet<>();
+        Scan scan; BlockPos tgt; final Nav.Walker w = new Nav.Walker(), cw = new Nav.Walker(); final Set<Long> bad = new HashSet<>();
 
         public Gather(String label, Predicate<BlockState> m, int need, Integer oreY) {
             this.label = label; this.m = m; this.need = need <= 0 ? -1 : need; this.oreY = oreY;
@@ -137,8 +175,12 @@ public class Tasks {
                 mining = false; tgt = null; collect = 30; tgtTicks = 0; replans = 0; cw.set(List.of()); return false;
             }
             if (tgt == null) {
-                if (scanCd-- <= 0) { tgt = find(); scanCd = 20; w.set(List.of()); }
-                if (tgt == null) {
+                if (scan == null && scanCd-- <= 0) scan = new Scan(Cfg.I.searchRadius);
+                if (scan != null) {
+                    Nav.release();
+                    if (scan.step(m, bad)) { tgt = scan.best; scan = null; scanCd = 60; w.set(List.of()); }
+                    if (tgt == null) return false;
+                } else {
                     if (legs > 30) { result = "couldn't find " + label + " nearby (mined " + got + ")"; return true; }
                     if (w.done() || w.lost) explore();
                     w.tick(); return false;
@@ -152,7 +194,7 @@ public class Tasks {
                 if (++tgtTicks > 600) { bad.add(tgt.asLong()); tgt = null; mining = false; tgtTicks = 0; }
             } else {
                 if (w.done() || w.lost) {
-                    if (++replans > 40) { bad.add(tgt.asLong()); tgt = null; replans = 0; return false; }
+                    if (++replans > 150) { bad.add(tgt.asLong()); tgt = null; replans = 0; return false; }
                     List<BlockPos> path = Nav.path(pl.blockPosition(), Nav.near(tgt, 4.0), c, 2500);
                     if (path.isEmpty()) { bad.add(tgt.asLong()); tgt = null; return false; }
                     w.set(path);
@@ -174,7 +216,7 @@ public class Tasks {
             var pl = mc.player;
             if (tgt != null && !tgt.isAlive()) { got++; tgt = null; }
             if (tgt == null) {
-                double bd = 40 * 40;
+                double rr = Cfg.I.searchRadius <= 0 ? 160 : Math.min(Cfg.I.searchRadius, 400); double bd = rr * rr;
                 for (Entity e : mc.level.entitiesForRendering()) {
                     if (e.getType() != type || !(e instanceof LivingEntity le) || !le.isAlive() || e == pl) continue;
                     double d = pl.distanceToSqr(e); if (d < bd) { bd = d; tgt = le; }
