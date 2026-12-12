@@ -1,80 +1,162 @@
 package com.claudehands;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import java.util.ArrayList;
 import java.util.List;
 
-/** "NEURAL" theme: dark glass panel, pulsing cyan border, magenta glitch title, scanline. Immediate-mode buttons keep it light. */
+/** Settings-style layout: sidebar tabs on the left, option list on the right, details + RUN at the bottom. */
 public class MainScreen extends Screen {
-    static final int CYAN = 0xFF00E5FF, MAG = 0xFFB04CFF, TXT = 0xFFD8E6FF, DIM = 0xFF6B7A99, RED = 0xFFFF4D6A;
-    record B(int x, int y, int w, int h, Runnable r) { boolean in(double mx, double my) { return mx >= x && mx < x + w && my >= y && my < y + h; } }
+    static final int CYAN = 0xFF00E5FF, MAG = 0xFFB04CFF, TXT = 0xFFD8E6FF, DIM = 0xFF6B7A99;
+    static final String[] TABS = {"Chat", "Blocks", "Wood", "Ores", "Mobs", "Utility", "Guide", "Settings"};
     record L(String s, int c) {}
 
-    final Screen parent; int tab, scrollChat, scrollAct, catIdx, x, y, w, h;
-    EditBox chatIn, search, amount, key, model, panic;
-    final List<B> bs = new ArrayList<>();
-    List<Actions.Act> view = new ArrayList<>();
+    final Screen parent;
+    int tab, scroll, chatScroll, x, y, w, h, cx, cy, cw, ch, rowsN; String logKey = "";
+    Actions.Act sel;
+    EditBox search, amount, chatIn, key, model, panic;
+    Button run, send, save, eat; final Button[] tabBtn = new Button[TABS.length];
+    MultiLineTextWidget desc, chatLog, guide, note;
+    final List<AbstractWidget> ws = new ArrayList<>(), rows = new ArrayList<>();
+    final List<Actions.Act> view = new ArrayList<>();
 
     public MainScreen(Screen parent) { super(Component.literal("Claude Hands")); this.parent = parent; }
-
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() { ClaudeHands.show(parent); }
 
-    @Override
-    protected void init() {
-        w = Math.min(width - 24, 600); h = Math.min(height - 24, 340); x = (width - w) / 2; y = (height - h) / 2;
-        chatIn = box(x + 12, y + h - 50, w - 96, 18, "Ask Claude or give it a goal...");
-        chatIn.setMaxLength(300);
-        search = box(x + 12, y + 56, w - 130, 16, "Search 1000+ actions...");
-        search.setResponder(s -> { filter(); scrollAct = 0; });
-        amount = box(x + w - 110, y + 56, 98, 16, "Amount (blank = endless)"); amount.setValue("16");
-        key = box(x + 12, y + 80, w - 24, 18, "sk-ant-..."); key.setMaxLength(200); key.setValue(Cfg.I.apiKey);
-        model = box(x + 12, y + 122, w - 24, 18, "claude-haiku-5-5"); model.setValue(Cfg.I.model);
-        panic = box(x + 12, y + 164, 60, 18, "6"); panic.setValue("" + Cfg.I.panicHealth);
-        filter();
+    <T extends AbstractWidget> T add(T wd) { ws.add(wd); return addRenderableWidget(wd); }
+    EditBox box(int bx, int by, int bw, int bh, String hint) {
+        EditBox e = new EditBox(font, bx, by, bw, bh, Component.literal(hint)); e.setHint(Component.literal(hint)); return add(e);
+    }
+    Button btn(String label, int bx, int by, int bw, int bh, Button.OnPress p) {
+        return add(Button.builder(Component.literal(label), p).bounds(bx, by, bw, bh).build());
     }
 
-    EditBox box(int bx, int by, int bw, int bh, String hint) {
-        EditBox e = new EditBox(font, bx, by, bw, bh, Component.literal(hint));
-        e.setHint(Component.literal(hint)); addRenderableWidget(e); return e;
+    @Override
+    protected void init() {
+        ws.clear(); rows.clear();
+        w = Math.min(width - 16, 520); h = Math.min(height - 16, 300); x = (width - w) / 2; y = (height - h) / 2;
+        cx = x + 102; cy = y + 30; cw = w - 110; ch = h - 30 - 56;
+        int by = y + h - 50;
+        for (int i = 0; i < TABS.length; i++) { final int ti = i; tabBtn[i] = btn(TABS[i], x + 8, y + 32 + i * 22, 84, 20, b -> setTab(ti)); }
+        btn("STOP", x + w - 52, y + 4, 44, 16, b -> Tasks.stopAll("button")).setMessage(Component.literal("STOP").withStyle(ChatFormatting.RED));
+        search = box(x + w - 204, y + 4, 148, 16, "Search actions...");
+        search.setResponder(s -> { scroll = 0; filter(); buildRows(); });
+        // action bottom bar
+        desc = add(new MultiLineTextWidget(cx, by, Component.literal(""), font)); desc.setMaxWidth(cw - 176);
+        amount = box(x + w - 168, by + 14, 56, 16, "endless"); amount.setValue("16");
+        run = btn("RUN", x + w - 108, by + 13, 100, 18, b -> runSel());
+        // chat
+        chatLog = add(new MultiLineTextWidget(cx + 6, cy + 6, Component.literal(""), font)); chatLog.setMaxWidth(cw - 12);
+        chatIn = box(cx, by + 13, cw - 84, 18, "Ask Claude or give it a goal..."); chatIn.setMaxLength(300);
+        send = btn("SEND", x + w - 84, by + 13, 76, 18, b -> send());
+        // guide
+        guide = add(new MultiLineTextWidget(cx + 6, cy + 6, Component.literal(GUIDE), font)); guide.setMaxWidth(cw - 14);
+        // settings
+        key = box(cx, cy + 18, cw - 4, 18, "sk-ant-..."); key.setMaxLength(200); key.setValue(Cfg.I.apiKey);
+        model = box(cx, cy + 58, cw - 4, 18, "claude-haiku-5-5"); model.setValue(Cfg.I.model);
+        panic = box(cx, cy + 98, 56, 18, "6"); panic.setValue("" + Cfg.I.panicHealth);
+        eat = btn("", cx + 66, cy + 98, 120, 18, b -> { Cfg.I.autoEat = !Cfg.I.autoEat; setTab(tab); });
+        save = btn("SAVE SETTINGS", cx, cy + 128, 120, 18, b -> {
+            Cfg.I.apiKey = key.getValue().trim(); Cfg.I.model = model.getValue().trim().isEmpty() ? "claude-haiku-5-5" : model.getValue().trim();
+            try { Cfg.I.panicHealth = Integer.parseInt(panic.getValue().trim()); } catch (Exception ignored) {}
+            Cfg.save(); Brain.log("# Settings saved");
+        });
+        note = add(new MultiLineTextWidget(cx, cy + 154, Component.literal(
+                "The key is saved as plain text in config/claudehands.json. Chat uses your Anthropic API (billed per use, separate from a claude.ai plan). The action tabs never call the API, so they are free. Only use this on servers that allow automation."), font));
+        note.setMaxWidth(cw - 8);
+        setTab(tab);
+    }
+
+    void setTab(int t) {
+        tab = t; scroll = 0; sel = null; filter();
+        boolean list = tab >= 1 && tab <= 5;
+        search.visible = amount.visible = run.visible = desc.visible = list;
+        chatIn.visible = send.visible = chatLog.visible = tab == 0;
+        guide.visible = tab == 6;
+        key.visible = model.visible = panic.visible = eat.visible = save.visible = note.visible = tab == 7;
+        eat.setMessage(Component.literal("Auto-eat: " + (Cfg.I.autoEat ? "ON" : "OFF")));
+        for (int i = 0; i < TABS.length; i++)
+            tabBtn[i].setMessage(i == tab ? Component.literal("> " + TABS[i]).withStyle(ChatFormatting.AQUA) : Component.literal(TABS[i]));
+        refreshDesc(); buildRows(); logKey = "";
     }
 
     void filter() {
-        view.clear(); String q = search == null ? "" : search.getValue().toLowerCase().trim(); String c = Actions.CATS[catIdx];
-        for (Actions.Act a : Actions.ALL) if ((c.equals("ALL") || a.cat().equals(c)) && (q.isEmpty() || a.label().toLowerCase().contains(q))) view.add(a);
+        view.clear(); if (tab < 1 || tab > 5) return;
+        String c = TABS[tab].toUpperCase(), q = search.getValue().toLowerCase().trim();
+        for (Actions.Act a : Actions.ALL) if (a.cat().equals(c) && (q.isEmpty() || a.label().toLowerCase().contains(q))) view.add(a);
     }
 
-    void send() {
-        String s = chatIn.getValue().trim();
-        if (!s.isEmpty()) { chatIn.setValue(""); scrollChat = 0; Brain.ask(s); }
+    void buildRows() {
+        for (AbstractWidget r : rows) removeWidget(r);
+        rows.clear();
+        if (tab < 1 || tab > 5) return;
+        rowsN = (ch - 18) / 20;
+        scroll = Math.max(0, Math.min(scroll, Math.max(0, view.size() - rowsN)));
+        for (int i = 0; i < rowsN && scroll + i < view.size(); i++) {
+            final Actions.Act a = view.get(scroll + i);
+            Component label = a == sel ? Component.literal("> " + a.label()).withStyle(ChatFormatting.AQUA) : Component.literal(a.label());
+            Button b = Button.builder(label, bt -> { sel = a; refreshDesc(); buildRows(); }).bounds(cx, cy + 18 + i * 20, cw - 12, 18).build();
+            rows.add(b); addRenderableWidget(b);
+        }
     }
 
-    void runAct(Actions.Act a) {
+    void refreshDesc() {
+        desc.setMessage(Component.literal(sel == null ? "Click an action in the list to see what it does, then press RUN. Amount blank = keep going until you press STOP." : describe(sel)));
+    }
+
+    static String describe(Actions.Act a) {
+        String n = a.label();
+        return switch (a.cat()) {
+            case "BLOCKS" -> n + ": finds the nearest one within 24 blocks, walks there (digging through anything in the way), mines it and picks up the drop. Repeats until Amount is reached. Needs a suitable tool in your hotbar.";
+            case "WOOD" -> n + ": chops every log of this tree type nearby and collects the drops. Amount = number of logs.";
+            case "ORES" -> n + ": mines this ore (deepslate version too). If none is close it digs to the best depth and tunnels around to find some. Needs a good enough pickaxe in the hotbar.";
+            case "MOBS" -> n + ": walks to the nearest one within 40 blocks and attacks it with a sword or axe from your hotbar. Amount = kills.";
+            default -> switch (a.arg()) {
+                case "stop" -> "Cancels everything Claude Hands is doing right now.";
+                case "collect" -> "Walks to dropped items nearby (up to 24 blocks) and picks them up.";
+                case "follow" -> "Follows the nearest other player until you press STOP.";
+                case "go:down" -> "Digs a safe staircase down. Amount = how many blocks down (default 16).";
+                case "go:up" -> "Digs a staircase up. Amount = how many blocks up (default 16).";
+                default -> n + ": travels in that direction, digging through obstacles. Amount = blocks (default 16).";
+            };
+        };
+    }
+
+    static final String GUIDE = "WHAT IS THIS?\nYou stay in control of your own player. Claude Hands walks, mines and fights for you using the game's normal controls, client side only.\n\n"
+            + "CHAT: type a goal like 'get me 3 stacks of oak logs'. Claude picks steps, the mod runs them, then Claude sees the result and your inventory and continues. Uses your API key.\n\n"
+            + "BLOCKS / WOOD / ORES / MOBS / UTILITY: pick an action, set Amount, press RUN. No AI, no cost. Blank Amount = endless.\n\n"
+            + "SAFETY: STOP button, J key, low-health auto stop, auto-eat, never digs into water or lava, never breaks chests or furnaces.\n\n"
+            + "LIMITS: no crafting, smelting or building. Only uses tools in your hotbar. Servers with anti-cheat may flag it.\n\nKEYS: K opens this menu, J = emergency stop.";
+
+    void runSel() {
+        if (sel == null) { Brain.log("! Pick an action in the list first."); return; }
         String am = amount.getValue().trim(); int n = -1;
         if (!am.isEmpty()) { try { n = Integer.parseInt(am); } catch (Exception ignored) { n = 16; } }
         try {
-            Tasks.Task t = Actions.make(a, n);
+            Tasks.Task t = Actions.make(sel, n);
             if (t == null) Tasks.stopAll("button"); else Tasks.run(t);
         } catch (Exception e) { Brain.log("! " + e.getMessage()); }
     }
 
-    // ---------- drawing helpers ----------
+    void send() {
+        String s = chatIn.getValue().trim();
+        if (!s.isEmpty()) { chatIn.setValue(""); chatScroll = 0; Brain.ask(s); }
+    }
+
+    // ---------- drawing ----------
     void tx(GuiGraphicsExtractor g, String s, int px, int py, int c) { g.text(font, s, px, py, c); }
     void frame(GuiGraphicsExtractor g, int bx, int by, int bw, int bh, int c) {
         g.fill(bx, by, bx + bw, by + 1, c); g.fill(bx, by + bh - 1, bx + bw, by + bh, c);
         g.fill(bx, by, bx + 1, by + bh, c); g.fill(bx + bw - 1, by, bx + bw, by + bh, c);
-    }
-    void btn(GuiGraphicsExtractor g, int mx, int my, int bx, int by, int bw, int bh, String label, int col, boolean active, Runnable r) {
-        boolean hov = mx >= bx && mx < bx + bw && my >= by && my < by + bh;
-        g.fill(bx, by, bx + bw, by + bh, active ? 0xFF1B3158 : hov ? 0xFF15233F : 0xFF0D1526);
-        g.fill(bx, by + bh - 1, bx + bw, by + bh, active || hov ? col : 0xFF26365A);
-        tx(g, label, bx + (bw - font.width(label)) / 2, by + (bh - 8) / 2, active || hov ? 0xFFFFFFFF : col);
-        bs.add(new B(bx, by, bw, bh, r));
     }
     void wrap(String s, int maxW, int col, List<L> out) {
         StringBuilder cur = new StringBuilder();
@@ -85,105 +167,58 @@ public class MainScreen extends Screen {
         }
         out.add(new L(cur.toString(), col));
     }
+    void updateChat() {
+        String k = Brain.LOG.size() + ":" + (Brain.LOG.isEmpty() ? 0 : Brain.LOG.get(Brain.LOG.size() - 1).hashCode()) + ":" + chatScroll;
+        if (k.equals(logKey)) return; logKey = k;
+        List<L> lines = new ArrayList<>();
+        if (Brain.LOG.isEmpty()) wrap("Tell me a goal: 'get me 3 stacks of oak logs', 'mine diamonds until I say stop', 'hunt cows'. Open the Guide tab to see what everything does.", cw - 24, DIM, lines);
+        for (String s : Brain.LOG) wrap(s, cw - 24, s.startsWith("You:") ? 0xE0B0FF : s.startsWith("Claude:") ? 0x00E5FF : s.startsWith("!") ? 0xFF4D6A : 0x8A9AB8, lines);
+        int rowsC = (ch - 12) / 10, n = lines.size();
+        chatScroll = Math.max(0, Math.min(chatScroll, Math.max(0, n - rowsC)));
+        int start = Math.max(0, n - rowsC - chatScroll);
+        MutableComponent c = Component.empty();
+        for (int i = start; i < Math.min(n, start + rowsC); i++) { final int col = lines.get(i).c() & 0xFFFFFF; c.append(Component.literal(lines.get(i).s() + "\n").withStyle(st -> st.withColor(col))); }
+        chatLog.setMessage(c);
+    }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
-        super.extractRenderState(g, mx, my, pt);
-        bs.clear();
         long t = System.currentTimeMillis();
-        int pulse = (int) (150 + 90 * Math.sin(t / 400.0));
-        int accent = (pulse << 24) | 0x00E5FF;
-
-        // panel, gradient header, scanline, border, sci-fi corners
-        g.fill(x, y, x + w, y + h, 0xF2090D18);
-        for (int i = 0; i < 28; i++) {
-            int r = 0x1B - i / 3, b = 0x3A - i; g.fill(x, y + i, x + w, y + i + 1, 0xFF000000 | (Math.max(r, 8) << 16) | (0x10 << 8) | Math.max(b, 0x18));
-        }
-        g.fill(x, y + (int) ((t / 25) % h), x + w, y + (int) ((t / 25) % h) + 1, 0x2200E5FF);
+        int accent = (((int) (150 + 90 * Math.sin(t / 400.0))) << 24) | 0x00E5FF;
+        g.fill(0, 0, width, height, 0xCC04060C);
+        g.fill(x, y, x + w, y + h, 0xFF0A0E1A);
+        for (int i = 0; i < 24; i++) g.fill(x, y + i, x + w, y + i + 1, 0xFF000000 | ((0x1B - i / 2) << 16) | (0x10 << 8) | (0x3A - i));
+        g.fill(x, y + 24, x + w, y + 25, accent);
+        g.fill(x, y + 25, x + 98, y + h, 0xFF0D1324); g.fill(x + 98, y + 25, x + 99, y + h, 0xFF1B2B4A);
+        g.fill(x + 99, y + 25, x + w, y + h, 0xFF0F1526);
+        g.fill(x + 99, y + h - 56, x + w, y + h, 0xFF0B1020); g.fill(x + 99, y + h - 56, x + w, y + h - 55, 0xFF1B2B4A);
+        int sy = y + (int) ((t / 25) % h); g.fill(x, sy, x + w, sy + 1, 0x2200E5FF);
         frame(g, x, y, w, h, accent);
-        for (int cx : new int[]{x - 1, x + w - 9}) for (int cy : new int[]{y - 1, y + h - 1}) { g.fill(cx, cy, cx + 10, cy + 2, MAG); }
-        tx(g, "CLAUDE HANDS", x + 13, y + 11, MAG);
-        tx(g, "CLAUDE HANDS", x + 12, y + 10, CYAN);
-        tx(g, "neural autopilot", x + 12 + font.width("CLAUDE HANDS") + 8, y + 10, DIM);
-        btn(g, mx, my, x + w - 64, y + 6, 54, 16, "STOP", RED, !Tasks.status().equals("Idle"), () -> Tasks.stopAll("button"));
+        tx(g, "CLAUDE HANDS", x + 9, y + 9, MAG); tx(g, "CLAUDE HANDS", x + 8, y + 8, CYAN);
 
-        String[] tabs = {"CHAT", "ACTIONS", "SETTINGS"};
-        for (int i = 0; i < 3; i++) { final int ti = i; btn(g, mx, my, x + 12 + i * 94, y + 32, 90, 16, tabs[i], CYAN, tab == i, () -> tab = ti); }
-        chatIn.visible = tab == 0; search.visible = amount.visible = tab == 1;
-        key.visible = model.visible = panic.visible = tab == 2;
-
-        int top = y + 56, bottom = y + h - 26;
-        if (tab == 0) drawChat(g, mx, my, top, bottom);
-        else if (tab == 1) drawActions(g, mx, my, top, bottom);
-        else drawSettings(g, mx, my);
-
-        // status bar
-        g.fill(x + 1, y + h - 22, x + w - 1, y + h - 1, 0xFF070A12);
+        // sidebar status
         String s = Tasks.status(); boolean idle = s.equals("Idle");
-        tx(g, (idle ? "IDLE" : "RUNNING") + "  " + (idle ? (Brain.thinking ? "Claude is thinking..." : "ready") : s), x + 10, y + h - 15, idle ? DIM : CYAN);
-        String hk = "K menu  J emergency stop"; tx(g, hk, x + w - 10 - font.width(hk), y + h - 15, DIM);
+        tx(g, idle ? (Brain.thinking ? "THINKING" : "IDLE") : "RUNNING", x + 8, y + h - 34, idle ? DIM : CYAN);
+        tx(g, font.plainSubstrByWidth(idle ? "ready" : s, 84), x + 8, y + h - 22, TXT);
+        tx(g, "K menu   J stop", x + 8, y + h - 11, DIM);
 
-        // re-draw text boxes on top of the panel (the base screen drew them underneath it)
-        for (EditBox e : new EditBox[]{chatIn, search, amount, key, model, panic}) if (e.visible) e.extractRenderState(g, mx, my, pt);
-    }
-
-    void drawChat(GuiGraphicsExtractor g, int mx, int my, int top, int bottom) {
-        int bh = bottom - top - 26;
-        g.fill(x + 12, top, x + w - 12, top + bh, 0xFF060912); frame(g, x + 12, top, w - 24, bh, 0xFF1B2B4A);
-        List<L> lines = new ArrayList<>();
-        if (Brain.LOG.isEmpty()) { wrap("Tell me a goal: \"get me 3 stacks of oak logs\", \"mine diamonds until I say stop\", \"hunt cows\". The ACTIONS tab runs things instantly without using any AI.", w - 40, DIM, lines); }
-        for (String s : Brain.LOG) {
-            int c = s.startsWith("You:") ? 0xFFE0B0FF : s.startsWith("Claude:") ? CYAN : s.startsWith("!") ? RED : DIM;
-            wrap(s, w - 40, c, lines);
+        // content header + extras per tab
+        if (tab >= 1 && tab <= 5) {
+            tx(g, TABS[tab].toUpperCase() + "  (" + view.size() + ")", cx, cy + 4, CYAN);
+            g.fill(cx, cy + 14, cx + cw - 12, cy + 15, 0xFF1B2B4A);
+            if (view.size() > rowsN && rowsN > 0) {
+                int th = Math.max(12, rowsN * rowsN * 20 / view.size()), area = rowsN * 20 - th;
+                int tp = cy + 18 + (int) (area * (scroll / (double) (view.size() - rowsN)));
+                g.fill(x + w - 8, cy + 18, x + w - 6, cy + 18 + rowsN * 20, 0xFF16213A); g.fill(x + w - 8, tp, x + w - 6, tp + th, CYAN);
+            }
+            tx(g, "Amount", x + w - 168, y + h - 50 + 3, DIM);
+        } else if (tab == 0) { updateChat(); g.fill(cx, cy, cx + cw - 4, cy + ch, 0xFF060912); frame(g, cx, cy, cw - 4, ch, 0xFF1B2B4A); }
+        else if (tab == 6) { tx(g, "GUIDE", cx, cy - 22 + 4, CYAN); }
+        else if (tab == 7) {
+            tx(g, "ANTHROPIC API KEY", cx, cy + 6, CYAN); tx(g, "MODEL", cx, cy + 46, CYAN); tx(g, "PANIC STOP AT HP (20 = full)", cx, cy + 86, CYAN);
         }
-        int rows = (bh - 8) / 10, n = lines.size();
-        scrollChat = Math.max(0, Math.min(scrollChat, Math.max(0, n - rows)));
-        int start = Math.max(0, n - rows - scrollChat);
-        for (int i = 0; i < rows && start + i < n; i++) tx(g, lines.get(start + i).s(), x + 18, top + 5 + i * 10, lines.get(start + i).c());
-        btn(g, mx, my, x + w - 78, y + h - 50, 66, 18, "SEND", MAG, false, this::send);
-    }
-
-    void drawActions(GuiGraphicsExtractor g, int mx, int my, int top, int bottom) {
-        int cw = (w - 24) / Actions.CATS.length;
-        for (int i = 0; i < Actions.CATS.length; i++) { final int ci = i; btn(g, mx, my, x + 12 + i * cw, top + 20, cw - 2, 14, Actions.CATS[i], MAG, catIdx == i, () -> { catIdx = ci; scrollAct = 0; filter(); }); }
-        int ly = top + 38, rows = (bottom - ly) / 14;
-        scrollAct = Math.max(0, Math.min(scrollAct, Math.max(0, view.size() - rows)));
-        g.fill(x + 12, ly - 2, x + w - 12, ly + rows * 14 + 1, 0xFF060912);
-        for (int i = 0; i < rows && scrollAct + i < view.size(); i++) {
-            Actions.Act a = view.get(scrollAct + i); int ry = ly + i * 14;
-            boolean hov = mx >= x + 12 && mx < x + w - 16 && my >= ry && my < ry + 14;
-            if (hov) g.fill(x + 12, ry, x + w - 16, ry + 14, 0xFF14274A);
-            tx(g, a.label(), x + 18, ry + 3, hov ? 0xFFFFFFFF : TXT);
-            tx(g, a.cat(), x + w - 24 - font.width(a.cat()), ry + 3, DIM);
-            final Actions.Act fa = a; bs.add(new B(x + 12, ry, w - 28, 14, () -> runAct(fa)));
-        }
-        if (view.size() > rows) { // scrollbar
-            int th = Math.max(10, rows * rows * 14 / view.size()), tp = ly + (int) ((rows * 14 - th) * (scrollAct / (double) (view.size() - rows)));
-            g.fill(x + w - 14, tp, x + w - 12, tp + th, CYAN);
-        }
-        tx(g, view.size() + " actions", x + 12, bottom - 2 + 2, DIM);
-    }
-
-    void drawSettings(GuiGraphicsExtractor g, int mx, int my) {
-        tx(g, "ANTHROPIC API KEY", x + 12, y + 68, CYAN);
-        tx(g, "MODEL", x + 12, y + 110, CYAN);
-        tx(g, "PANIC STOP AT HP (20 = full)", x + 12, y + 152, CYAN);
-        btn(g, mx, my, x + 90, y + 164, 110, 18, "Auto-eat: " + (Cfg.I.autoEat ? "ON" : "OFF"), MAG, Cfg.I.autoEat, () -> Cfg.I.autoEat = !Cfg.I.autoEat);
-        btn(g, mx, my, x + 12, y + 192, 110, 18, "SAVE", CYAN, false, () -> {
-            Cfg.I.apiKey = key.getValue().trim(); Cfg.I.model = model.getValue().trim().isEmpty() ? "claude-haiku-5-5" : model.getValue().trim();
-            try { Cfg.I.panicHealth = Integer.parseInt(panic.getValue().trim()); } catch (Exception ignored) {}
-            Cfg.save(); Brain.log("# Settings saved");
-        });
-        List<L> n = new ArrayList<>();
-        wrap("The key is stored in plain text in config/claudehands.json. Chat uses your Anthropic API (billed per use, separate from a claude.ai subscription); ACTIONS buttons never call the API. Only use this on servers that allow automation.", w - 24, DIM, n);
-        for (int i = 0; i < n.size(); i++) tx(g, n.get(i).s(), x + 12, y + 222 + i * 10, n.get(i).c());
-    }
-
-    @Override
-    public boolean mouseClicked(MouseButtonEvent e, boolean dbl) {
-        boolean r = super.mouseClicked(e, dbl);
-        if (e.button() == 0) for (B b : new ArrayList<>(bs)) if (b.in(e.x(), e.y())) { b.r().run(); return true; }
-        return r;
+        for (AbstractWidget wd : ws) wd.extractRenderState(g, mx, my, pt);
+        for (AbstractWidget wd : rows) wd.extractRenderState(g, mx, my, pt);
     }
 
     @Override
@@ -195,7 +230,8 @@ public class MainScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
         int d = (int) Math.signum(sy) * 3;
-        if (tab == 0) scrollChat = Math.max(0, scrollChat + d); else if (tab == 1) scrollAct = Math.max(0, scrollAct - d);
+        if (tab == 0) { chatScroll = Math.max(0, chatScroll + d); }
+        else if (tab >= 1 && tab <= 5) { scroll = Math.max(0, scroll - d); buildRows(); }
         return true;
     }
 }
