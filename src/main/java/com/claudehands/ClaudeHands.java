@@ -1,6 +1,5 @@
 package com.claudehands;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -8,7 +7,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public class ClaudeHands implements ClientModInitializer {
     static KeyMapping OPEN, STOP;
@@ -21,8 +19,8 @@ public class ClaudeHands implements ClientModInitializer {
         Cfg.load();
         Actions.init();
         KeyMapping.Category cat = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("claudehands", "main"));
-        OPEN = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.claudehands.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, cat));
-        STOP = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.claudehands.stop", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, cat));
+        OPEN = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.claudehands.open", 75, cat));
+        STOP = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.claudehands.stop", 74, cat));
         ClientTickEvents.START_CLIENT_TICK.register(mc -> {
             while (OPEN.consumeClick()) show(new MainScreen(null));
             while (STOP.consumeClick()) Tasks.stopAll("hotkey");

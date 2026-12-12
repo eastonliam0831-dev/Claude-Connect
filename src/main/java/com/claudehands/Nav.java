@@ -140,7 +140,6 @@ public class Nav {
         Vec3 e = pl.getEyePosition();
         Direction d = Direction.getApproximateNearest(e.x - c.x, e.y - c.y, e.z - c.z);
         mc.gameMode.continueDestroyBlock(p, d);
-        pl.swing(InteractionHand.MAIN_HAND);
     }
 
     /** follows a path: mines whatever blocks the next step, walks, jumps, detects being stuck */

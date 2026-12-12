@@ -52,7 +52,6 @@ public class Tasks {
         if (pl.getHealth() <= Cfg.I.panicHealth) { stopAll("low health (" + (int) pl.getHealth() + " HP)"); return; }
         if (eat(pl)) return;
         if (cur == null) { cur = queue.poll(); Brain.log("> " + cur.name); }
-        if (++tickN % 40 == 0) pl.displayClientMessage(Component.literal("Claude Hands > " + cur.name), true);
         boolean fin;
         try { fin = cur.tick(); } catch (Exception e) { cur.result = "error: " + e; fin = true; }
         if (fin) { Task t = cur; cur = null; Nav.release(); Brain.log("# " + t.name + ": " + t.result); t.onDone.accept(t.result); }
@@ -186,7 +185,7 @@ public class Tasks {
             if (pl.distanceTo(tgt) <= 3.0f) {
                 Nav.release(); Nav.lookAt(tgt.getEyePosition());
                 weapon();
-                if (pl.getAttackStrengthScale(0f) >= 0.95f) { mc.gameMode.attack(pl, tgt); pl.swing(InteractionHand.MAIN_HAND); }
+                if (pl.getAttackStrengthScale(0f) >= 0.95f) { mc.gameMode.attack(pl, tgt); }
             } else {
                 if (w.done() || w.lost || ++cd % 10 == 0) w.set(Nav.path(pl.blockPosition(), Nav.at(tgt.blockPosition(), 2), tgt.position(), 800));
                 w.tick();

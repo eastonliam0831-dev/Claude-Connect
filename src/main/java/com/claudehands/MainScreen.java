@@ -6,7 +6,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -189,7 +188,7 @@ public class MainScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent e) {
-        if (tab == 0 && chatIn.isFocused() && (e.key() == GLFW.GLFW_KEY_ENTER || e.key() == GLFW.GLFW_KEY_KP_ENTER)) { send(); return true; }
+        if (tab == 0 && chatIn.isFocused() && (e.key() == 257 || e.key() == 335)) { send(); return true; }
         return super.keyPressed(e);
     }
 
