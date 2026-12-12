@@ -24,3 +24,11 @@ java {
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
 }
+
+// ignore leftover files from the old MiG-25 mod that share this repo
+sourceSets {
+    main {
+        java { exclude 'com/mig25/**' }
+        resources { exclude '**/*mig25*' }
+    }
+}
