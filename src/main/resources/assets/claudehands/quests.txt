@@ -1,0 +1,1000 @@
+Survival and Starting Out|Establish a safe first-night shelter.
+Survival and Starting Out|Create a permanent survival base.
+Survival and Starting Out|Build a secure sleeping area.
+Survival and Starting Out|Establish a reliable food supply.
+Survival and Starting Out|Create a renewable wood supply.
+Survival and Starting Out|Prepare a complete set of basic survival equipment.
+Survival and Starting Out|Establish a central storage room.
+Survival and Starting Out|Organize the player's inventory into categories.
+Survival and Starting Out|Create a safe underground shelter.
+Survival and Starting Out|Build a protected entrance to a base.
+Survival and Starting Out|Establish a reliable lighting system around the base.
+Survival and Starting Out|Create a safe route between the base and nearby resources.
+Survival and Starting Out|Build a basic defensive perimeter.
+Survival and Starting Out|Establish a dependable source of building materials.
+Survival and Starting Out|Prepare an emergency supply chest.
+Survival and Starting Out|Create a safe place to store valuable items.
+Survival and Starting Out|Build a dedicated crafting room.
+Survival and Starting Out|Create a dedicated furnace room.
+Survival and Starting Out|Establish a renewable source of fuel.
+Survival and Starting Out|Build a safe animal-free food production setup.
+Survival and Starting Out|Create a base with separate functional rooms.
+Survival and Starting Out|Establish a backup sleeping location.
+Survival and Starting Out|Create a safe underground escape route.
+Survival and Starting Out|Build a protected outdoor work area.
+Survival and Starting Out|Establish a reliable source of water.
+Survival and Starting Out|Create a basic transportation route around the base.
+Survival and Starting Out|Prepare supplies for a long expedition.
+Survival and Starting Out|Establish a safe return route from a nearby cave.
+Survival and Starting Out|Build a base entrance that is easy to identify.
+Survival and Starting Out|Create an organized equipment station.
+Survival and Starting Out|Establish a safe area for valuable crafting operations.
+Survival and Starting Out|Build a complete starter survival compound.
+Survival and Starting Out|Create a protected storage area for rare resources.
+Survival and Starting Out|Establish a backup food reserve.
+Survival and Starting Out|Build a safe observation tower.
+Survival and Starting Out|Create a secure underground storage facility.
+Survival and Starting Out|Establish a system for tracking unfinished tasks.
+Survival and Starting Out|Prepare a complete emergency equipment loadout.
+Survival and Starting Out|Build a safe route through a dangerous nearby area.
+Survival and Starting Out|Create a permanent base map.
+Survival and Starting Out|Establish a resource collection station.
+Survival and Starting Out|Create a base with multiple protected entrances.
+Survival and Starting Out|Build a dedicated sleeping and recovery area.
+Survival and Starting Out|Establish an organized workshop.
+Survival and Starting Out|Prepare a complete expedition checklist.
+Survival and Starting Out|Build a protected outdoor farming area.
+Survival and Starting Out|Create a safe underground connection between base rooms.
+Survival and Starting Out|Establish a central base navigation point.
+Survival and Starting Out|Complete a full survival-base improvement project.
+Survival and Starting Out|Become fully established in a new survival world.
+Mining and Underground Exploration|Explore a large natural cave system.
+Mining and Underground Exploration|Complete a mining expedition and return safely.
+Mining and Underground Exploration|Discover a large underground cavern.
+Mining and Underground Exploration|Explore a deep underground tunnel network.
+Mining and Underground Exploration|Locate and explore a mineshaft.
+Mining and Underground Exploration|Find and investigate an underground geode.
+Mining and Underground Exploration|Discover a large ore deposit.
+Mining and Underground Exploration|Map an entire cave system.
+Mining and Underground Exploration|Create a permanent underground mining station.
+Mining and Underground Exploration|Establish a safe mining route between different levels.
+Mining and Underground Exploration|Build a protected underground railway.
+Mining and Underground Exploration|Discover a deep underground water cavern.
+Mining and Underground Exploration|Explore a cave containing multiple underground environments.
+Mining and Underground Exploration|Find an underground lava cavern.
+Mining and Underground Exploration|Create an underground resource-storage facility.
+Mining and Underground Exploration|Establish a safe route through a difficult cave.
+Mining and Underground Exploration|Discover and document underground landmarks.
+Mining and Underground Exploration|Explore a cave system without getting lost.
+Mining and Underground Exploration|Build a network of connected mining tunnels.
+Mining and Underground Exploration|Create a dedicated underground workshop.
+Mining and Underground Exploration|Complete a resource-gathering expedition.
+Mining and Underground Exploration|Explore an abandoned underground structure.
+Mining and Underground Exploration|Discover a hidden underground passage.
+Mining and Underground Exploration|Create a mapped network of mining locations.
+Mining and Underground Exploration|Build a protected underground base.
+Mining and Underground Exploration|Explore a cave system with multiple entrances.
+Mining and Underground Exploration|Establish a minecart transportation network underground.
+Mining and Underground Exploration|Discover a deep underground chamber.
+Mining and Underground Exploration|Build a safe underground bridge.
+Mining and Underground Exploration|Create an underground observation station.
+Mining and Underground Exploration|Explore a cave system near the world surface.
+Mining and Underground Exploration|Discover and map a large underground ravine.
+Mining and Underground Exploration|Establish a mining outpost far from the main base.
+Mining and Underground Exploration|Create a dedicated ore-processing area.
+Mining and Underground Exploration|Complete a mining operation using organized storage.
+Mining and Underground Exploration|Explore a cave system connected to an underground lake.
+Mining and Underground Exploration|Find a naturally generated underground landmark.
+Mining and Underground Exploration|Build a safe route around an underground hazard.
+Mining and Underground Exploration|Create a permanent underground navigation system.
+Mining and Underground Exploration|Explore a cave system and document its branches.
+Mining and Underground Exploration|Discover a large underground resource chamber.
+Mining and Underground Exploration|Establish multiple connected underground stations.
+Mining and Underground Exploration|Complete a mining expedition using only prepared supplies.
+Mining and Underground Exploration|Build a protected underground entrance.
+Mining and Underground Exploration|Explore an underground structure and document its layout.
+Mining and Underground Exploration|Create an underground transportation hub.
+Mining and Underground Exploration|Build a large underground storage complex.
+Mining and Underground Exploration|Complete a fully mapped mining operation.
+Mining and Underground Exploration|Establish a permanent underground exploration network.
+Mining and Underground Exploration|Complete a major underground expedition.
+Nature and Environmental Exploration|Explore a large forest and document its surroundings.
+Nature and Environmental Exploration|Discover several different natural biomes.
+Nature and Environmental Exploration|Explore a flower-filled landscape.
+Nature and Environmental Exploration|Gather flowers for a decorative garden.
+Nature and Environmental Exploration|Create a botanical garden.
+Nature and Environmental Exploration|Build a greenhouse.
+Nature and Environmental Exploration|Create a natural-looking forest around a base.
+Nature and Environmental Exploration|Restore an area damaged by previous construction.
+Nature and Environmental Exploration|Build a landscaped riverbank.
+Nature and Environmental Exploration|Create a natural pond.
+Nature and Environmental Exploration|Build a waterfall feature.
+Nature and Environmental Exploration|Create a mountain garden.
+Nature and Environmental Exploration|Establish a protected natural area.
+Nature and Environmental Exploration|Explore a large mountain range.
+Nature and Environmental Exploration|Discover a hidden valley.
+Nature and Environmental Exploration|Create a scenic overlook.
+Nature and Environmental Exploration|Build a nature trail.
+Nature and Environmental Exploration|Establish a tree nursery.
+Nature and Environmental Exploration|Create a decorative mushroom garden.
+Nature and Environmental Exploration|Build a large outdoor botanical display.
+Nature and Environmental Exploration|Explore a dense jungle.
+Nature and Environmental Exploration|Discover a natural cave entrance.
+Nature and Environmental Exploration|Explore a swamp environment.
+Nature and Environmental Exploration|Discover a scenic coastline.
+Nature and Environmental Exploration|Build a natural-looking island garden.
+Nature and Environmental Exploration|Create a landscaped lake.
+Nature and Environmental Exploration|Build a forest observation platform.
+Nature and Environmental Exploration|Create a winding path through a natural landscape.
+Nature and Environmental Exploration|Discover a rare natural terrain formation.
+Nature and Environmental Exploration|Document the natural features of a large region.
+Nature and Environmental Exploration|Build a mountain-side shelter.
+Nature and Environmental Exploration|Create a cliffside viewing platform.
+Nature and Environmental Exploration|Build a natural bridge over a river.
+Nature and Environmental Exploration|Create a decorative rock garden.
+Nature and Environmental Exploration|Establish a large park.
+Nature and Environmental Exploration|Create a wilderness campsite.
+Nature and Environmental Exploration|Build a nature-themed base.
+Nature and Environmental Exploration|Explore a large desert landscape.
+Nature and Environmental Exploration|Discover a frozen natural landscape.
+Nature and Environmental Exploration|Create a protected garden with multiple sections.
+Nature and Environmental Exploration|Build a natural-looking cave entrance around a base.
+Nature and Environmental Exploration|Create a scenic walking route.
+Nature and Environmental Exploration|Discover an unusual combination of nearby biomes.
+Nature and Environmental Exploration|Create a forest clearing.
+Nature and Environmental Exploration|Build a large natural waterfall area.
+Nature and Environmental Exploration|Create a botanical collection display.
+Nature and Environmental Exploration|Explore a large badlands region.
+Nature and Environmental Exploration|Create a landscaped mountain base.
+Nature and Environmental Exploration|Build an environmental restoration project.
+Nature and Environmental Exploration|Complete a full nature exploration and documentation project.
+Farming and Agriculture|Establish a complete crop farm.
+Farming and Agriculture|Build an automated crop farm.
+Farming and Agriculture|Create a large multi-crop agricultural complex.
+Farming and Agriculture|Establish a renewable seed supply.
+Farming and Agriculture|Build an organized farming storage system.
+Farming and Agriculture|Create a farm irrigation network.
+Farming and Agriculture|Build a greenhouse with multiple growing areas.
+Farming and Agriculture|Create a compact farm suitable for a small base.
+Farming and Agriculture|Build a large outdoor agricultural field.
+Farming and Agriculture|Establish a farm connected to the main base.
+Farming and Agriculture|Create a harvesting and replanting system.
+Farming and Agriculture|Build an automatic crop collection system.
+Farming and Agriculture|Create a farm with separate growing sections.
+Farming and Agriculture|Establish a renewable food production network.
+Farming and Agriculture|Build a farm on uneven terrain.
+Farming and Agriculture|Create a terraced hillside farm.
+Farming and Agriculture|Build a farm beside a river.
+Farming and Agriculture|Create a protected indoor farming facility.
+Farming and Agriculture|Establish a farm on an island.
+Farming and Agriculture|Build an agricultural research station.
+Farming and Agriculture|Create a farm with automatic storage.
+Farming and Agriculture|Build a farm with a central water system.
+Farming and Agriculture|Establish a large underground growing facility.
+Farming and Agriculture|Create a decorative community garden.
+Farming and Agriculture|Build a farm with a connected processing room.
+Farming and Agriculture|Establish a renewable compost-themed garden area.
+Farming and Agriculture|Create a farm designed around limited space.
+Farming and Agriculture|Build a multi-level farm.
+Farming and Agriculture|Create a large food production compound.
+Farming and Agriculture|Establish a farming outpost far from the base.
+Farming and Agriculture|Build a farm with a visible irrigation layout.
+Farming and Agriculture|Create a farm with a protected perimeter.
+Farming and Agriculture|Establish a farm designed for easy harvesting.
+Farming and Agriculture|Build an agricultural trading center.
+Farming and Agriculture|Create a food storage warehouse.
+Farming and Agriculture|Build a farm with separate crop zones.
+Farming and Agriculture|Establish a renewable supply of farming materials.
+Farming and Agriculture|Create a farm connected to a transportation network.
+Farming and Agriculture|Build a large decorative orchard.
+Farming and Agriculture|Establish a complete farming village.
+Farming and Agriculture|Build a farm designed to minimize player travel.
+Farming and Agriculture|Create an automatic crop sorting system.
+Farming and Agriculture|Establish a farming area with organized pathways.
+Farming and Agriculture|Build a large agricultural showcase.
+Farming and Agriculture|Create a self-contained farming outpost.
+Farming and Agriculture|Build a farm that uses redstone automation.
+Farming and Agriculture|Create a sustainable food production base.
+Farming and Agriculture|Establish a complete agricultural supply chain.
+Farming and Agriculture|Upgrade an existing farm into a major production facility.
+Farming and Agriculture|Complete a large-scale farming project.
+Villages and Trading|Discover and map a village.
+Villages and Trading|Build a protected village perimeter.
+Villages and Trading|Improve a village's road network.
+Villages and Trading|Restore damaged village buildings.
+Villages and Trading|Build a village meeting hall.
+Villages and Trading|Create a village marketplace.
+Villages and Trading|Establish a central village storage facility.
+Villages and Trading|Build a village library.
+Villages and Trading|Create a village transportation station.
+Villages and Trading|Build a village watchtower.
+Villages and Trading|Improve the lighting throughout a village.
+Villages and Trading|Create a village garden.
+Villages and Trading|Build a village farming district.
+Villages and Trading|Create a village workshop district.
+Villages and Trading|Establish a village trading center.
+Villages and Trading|Build a protected village entrance.
+Villages and Trading|Create a village town square.
+Villages and Trading|Build a village fountain.
+Villages and Trading|Connect two villages with a road.
+Villages and Trading|Connect two villages with a railway.
+Villages and Trading|Build a bridge connecting a village to nearby land.
+Villages and Trading|Create a village map display.
+Villages and Trading|Establish a village supply warehouse.
+Villages and Trading|Build a village guesthouse.
+Villages and Trading|Create a village harbor.
+Villages and Trading|Improve the accessibility of village buildings.
+Villages and Trading|Create a village park.
+Villages and Trading|Build a village monument.
+Villages and Trading|Create a village public transportation system.
+Villages and Trading|Build a village administrative building.
+Villages and Trading|Establish a village-wide storage network.
+Villages and Trading|Build a village defensive observation system.
+Villages and Trading|Create a village festival area.
+Villages and Trading|Build a village school.
+Villages and Trading|Create a village museum.
+Villages and Trading|Establish a village crafting district.
+Villages and Trading|Build a village medical-themed building.
+Villages and Trading|Create a village outdoor gathering area.
+Villages and Trading|Establish a long-distance trading route.
+Villages and Trading|Create a trading hall with organized stations.
+Villages and Trading|Improve the appearance of a village.
+Villages and Trading|Build a new settlement near an existing village.
+Villages and Trading|Create a connected network of settlements.
+Villages and Trading|Build a village transportation hub.
+Villages and Trading|Create a village landmark visible from far away.
+Villages and Trading|Establish a village restoration project.
+Villages and Trading|Build a large town from an empty location.
+Villages and Trading|Create a complete village district plan.
+Villages and Trading|Turn a small village into a large town.
+Villages and Trading|Establish a fully developed settlement network.
+Architecture and Building|Build a modern house.
+Architecture and Building|Build a medieval castle.
+Architecture and Building|Build a futuristic headquarters.
+Architecture and Building|Build a mountain fortress.
+Architecture and Building|Build a large underground mansion.
+Architecture and Building|Build a coastal villa.
+Architecture and Building|Build a skyscraper.
+Architecture and Building|Build a large city hall.
+Architecture and Building|Build a modern shopping center.
+Architecture and Building|Build a detailed museum.
+Architecture and Building|Build a large library.
+Architecture and Building|Build a sports stadium.
+Architecture and Building|Build a complete airport terminal.
+Architecture and Building|Build a railway station.
+Architecture and Building|Build a large harbor.
+Architecture and Building|Build a lighthouse complex.
+Architecture and Building|Build a large suspension bridge.
+Architecture and Building|Build a mountain railway station.
+Architecture and Building|Build a large hotel.
+Architecture and Building|Build a modern apartment complex.
+Architecture and Building|Build a large school.
+Architecture and Building|Build a university campus.
+Architecture and Building|Build a modern hospital-themed building.
+Architecture and Building|Build a large convention center.
+Architecture and Building|Build a detailed theater.
+Architecture and Building|Build a concert hall.
+Architecture and Building|Build a large aquarium building.
+Architecture and Building|Build a botanical conservatory.
+Architecture and Building|Build a large underground city.
+Architecture and Building|Build a futuristic research facility.
+Architecture and Building|Build a large industrial factory.
+Architecture and Building|Build a modern power station.
+Architecture and Building|Build a large water treatment facility.
+Architecture and Building|Build a detailed observatory.
+Architecture and Building|Build a mountain resort.
+Architecture and Building|Build a large desert palace.
+Architecture and Building|Build a treehouse settlement.
+Architecture and Building|Build a floating city.
+Architecture and Building|Build a large island resort.
+Architecture and Building|Build a complete medieval town.
+Architecture and Building|Build a futuristic city district.
+Architecture and Building|Build a detailed industrial port.
+Architecture and Building|Build a large underground railway station.
+Architecture and Building|Build a large public park complex.
+Architecture and Building|Build a complete residential neighborhood.
+Architecture and Building|Build a large city block with multiple buildings.
+Architecture and Building|Build a detailed architectural landmark.
+Architecture and Building|Build a large multi-building headquarters.
+Architecture and Building|Build a complete themed city.
+Architecture and Building|Complete a large architectural masterpiece.
+Redstone and Automation|Build an automatic item sorting system.
+Redstone and Automation|Build an automatic storage warehouse.
+Redstone and Automation|Create a hidden entrance controlled by redstone.
+Redstone and Automation|Build an automatic lighting system.
+Redstone and Automation|Create a working elevator.
+Redstone and Automation|Build an automatic door system.
+Redstone and Automation|Create a redstone-powered bridge.
+Redstone and Automation|Build an automatic minecart station.
+Redstone and Automation|Create a minecart loading and unloading system.
+Redstone and Automation|Build an automatic crop harvesting system.
+Redstone and Automation|Create an automatic smelting system.
+Redstone and Automation|Build a furnace distribution network.
+Redstone and Automation|Create a redstone-powered clock.
+Redstone and Automation|Build a working combination lock.
+Redstone and Automation|Create a hidden storage room.
+Redstone and Automation|Build an automatic item disposal system with confirmation safeguards.
+Redstone and Automation|Create an automatic water elevator.
+Redstone and Automation|Build a redstone-powered alarm system.
+Redstone and Automation|Create a base-wide lighting controller.
+Redstone and Automation|Build an automatic item delivery system.
+Redstone and Automation|Create a redstone-powered display.
+Redstone and Automation|Build a working piston door.
+Redstone and Automation|Create a multi-room redstone control panel.
+Redstone and Automation|Build a timed lighting sequence.
+Redstone and Automation|Create a redstone-powered transportation hub.
+Redstone and Automation|Build an automatic storage retrieval system.
+Redstone and Automation|Create a redstone-powered farm monitoring display.
+Redstone and Automation|Build an automatic resource collection system.
+Redstone and Automation|Create a working item counter.
+Redstone and Automation|Build a redstone-powered security entrance.
+Redstone and Automation|Create an automatic railway intersection.
+Redstone and Automation|Build a redstone-powered puzzle room.
+Redstone and Automation|Create a working automated theater display.
+Redstone and Automation|Build an automatic water management system.
+Redstone and Automation|Create a redstone-powered building mechanism.
+Redstone and Automation|Build a fully automatic sorting facility.
+Redstone and Automation|Create a redstone-powered base status display.
+Redstone and Automation|Build an automatic material distribution network.
+Redstone and Automation|Create a redstone-powered countdown system.
+Redstone and Automation|Build a large mechanical door.
+Redstone and Automation|Create an automatic minecart transportation network.
+Redstone and Automation|Build a working redstone calculator.
+Redstone and Automation|Create a redstone-powered lighting show.
+Redstone and Automation|Build a multi-stage automated factory.
+Redstone and Automation|Create a complete base automation network.
+Redstone and Automation|Build a redstone-powered control room.
+Redstone and Automation|Create a fully automated storage and processing facility.
+Redstone and Automation|Build a large mechanical structure.
+Redstone and Automation|Connect multiple automated systems into one network.
+Redstone and Automation|Complete a major redstone engineering project.
+Nether Adventures|Discover a Nether Fortress.
+Nether Adventures|Explore a complete Nether Fortress.
+Nether Adventures|Map a large Nether region.
+Nether Adventures|Establish a protected Nether outpost.
+Nether Adventures|Build a permanent Nether base.
+Nether Adventures|Create a safe Nether transportation route.
+Nether Adventures|Build a Nether railway network.
+Nether Adventures|Create a protected Nether portal station.
+Nether Adventures|Connect multiple portals into a travel network.
+Nether Adventures|Explore a Bastion Remnant.
+Nether Adventures|Document the layout of a Bastion Remnant.
+Nether Adventures|Discover a Nether structure not previously recorded.
+Nether Adventures|Create a Nether resource-processing station.
+Nether Adventures|Build a Nether storage facility.
+Nether Adventures|Create a protected Nether bridge.
+Nether Adventures|Establish a Nether exploration checkpoint.
+Nether Adventures|Build a Nether observation platform.
+Nether Adventures|Create a Nether map room.
+Nether Adventures|Establish a Nether supply depot.
+Nether Adventures|Build a Nether-themed headquarters.
+Nether Adventures|Create a safe route through a dangerous Nether region.
+Nether Adventures|Discover and document a large lava lake.
+Nether Adventures|Explore a Nether forest environment.
+Nether Adventures|Explore a Nether valley environment.
+Nether Adventures|Establish a Nether expedition base.
+Nether Adventures|Create a protected Nether portal network.
+Nether Adventures|Build a large Nether fortress-inspired structure.
+Nether Adventures|Create a Nether transportation hub.
+Nether Adventures|Establish a Nether trading outpost.
+Nether Adventures|Build a Nether-themed museum.
+Nether Adventures|Complete a long-distance Nether expedition.
+Nether Adventures|Explore a Nether region with multiple structures.
+Nether Adventures|Build a Nether bridge connecting two major locations.
+Nether Adventures|Create a protected Nether storage network.
+Nether Adventures|Establish a permanent Nether navigation system.
+Nether Adventures|Build a Nether research station.
+Nether Adventures|Create a Nether-themed city.
+Nether Adventures|Complete a Nether exploration map.
+Nether Adventures|Build a Nether resource supply chain.
+Nether Adventures|Create a large Nether base complex.
+Nether Adventures|Establish multiple Nether checkpoints.
+Nether Adventures|Explore and document a major Nether landmark.
+Nether Adventures|Build a safe route between a Nether base and a fortress.
+Nether Adventures|Create a Nether transportation system with multiple stops.
+Nether Adventures|Complete a Nether expedition without losing the planned supplies.
+Nether Adventures|Establish a permanent Nether outpost network.
+Nether Adventures|Build a large Nether monument.
+Nether Adventures|Complete a major Nether infrastructure project.
+Nether Adventures|Create a fully connected Nether travel system.
+Nether Adventures|Complete a legendary Nether expedition.
+End Dimension Adventures|Locate a Stronghold.
+End Dimension Adventures|Explore a complete Stronghold.
+End Dimension Adventures|Map a Stronghold.
+End Dimension Adventures|Locate the End Portal room.
+End Dimension Adventures|Prepare a complete End expedition.
+End Dimension Adventures|Enter the End and document the surroundings.
+End Dimension Adventures|Explore the central End island.
+End Dimension Adventures|Discover an End Gateway.
+End Dimension Adventures|Explore the outer End islands.
+End Dimension Adventures|Discover an End City.
+End Dimension Adventures|Explore an End City.
+End Dimension Adventures|Map an End City.
+End Dimension Adventures|Discover an End Ship.
+End Dimension Adventures|Explore an End Ship.
+End Dimension Adventures|Establish a safe End expedition checkpoint.
+End Dimension Adventures|Create a permanent End portal station.
+End Dimension Adventures|Build an End-themed research base.
+End Dimension Adventures|Create an End dimension map room.
+End Dimension Adventures|Build a safe End transportation route.
+End Dimension Adventures|Establish an End storage station.
+End Dimension Adventures|Create an End exploration log.
+End Dimension Adventures|Build a large End-themed monument.
+End Dimension Adventures|Establish an End outpost.
+End Dimension Adventures|Explore multiple outer End islands.
+End Dimension Adventures|Create a connected End exploration network.
+End Dimension Adventures|Build a protected End base.
+End Dimension Adventures|Create an End-themed museum.
+End Dimension Adventures|Establish an End resource storage facility.
+End Dimension Adventures|Build an End observation platform.
+End Dimension Adventures|Create a safe route between End landmarks.
+End Dimension Adventures|Build a large floating End structure.
+End Dimension Adventures|Establish a permanent End travel hub.
+End Dimension Adventures|Map a large region of the outer End islands.
+End Dimension Adventures|Create an End-themed city.
+End Dimension Adventures|Build an End research facility.
+End Dimension Adventures|Create a display of End exploration discoveries.
+End Dimension Adventures|Establish a complete End expedition supply system.
+End Dimension Adventures|Build a large End bridge network.
+End Dimension Adventures|Explore and document multiple End structures.
+End Dimension Adventures|Create an End navigation system.
+End Dimension Adventures|Build a large End-themed headquarters.
+End Dimension Adventures|Establish a network of End checkpoints.
+End Dimension Adventures|Complete a long-distance End exploration expedition.
+End Dimension Adventures|Create a complete End dimension atlas.
+End Dimension Adventures|Build a large End transportation station.
+End Dimension Adventures|Establish a permanent End settlement.
+End Dimension Adventures|Create a major End infrastructure project.
+End Dimension Adventures|Build an End-themed architectural masterpiece.
+End Dimension Adventures|Complete a full End exploration campaign.
+End Dimension Adventures|Complete a legendary End adventure.
+Ocean and Underwater Exploration|Explore a large ocean.
+Ocean and Underwater Exploration|Discover an Ocean Monument.
+Ocean and Underwater Exploration|Explore an Ocean Monument.
+Ocean and Underwater Exploration|Map an Ocean Monument.
+Ocean and Underwater Exploration|Discover a shipwreck.
+Ocean and Underwater Exploration|Explore a shipwreck.
+Ocean and Underwater Exploration|Discover an underwater ruin.
+Ocean and Underwater Exploration|Explore an underwater ruin.
+Ocean and Underwater Exploration|Discover an ocean ravine.
+Ocean and Underwater Exploration|Explore an underwater cave system.
+Ocean and Underwater Exploration|Build an underwater base.
+Ocean and Underwater Exploration|Build an underwater research station.
+Ocean and Underwater Exploration|Create an underwater glass tunnel.
+Ocean and Underwater Exploration|Build an underwater observation dome.
+Ocean and Underwater Exploration|Establish a protected underwater entrance.
+Ocean and Underwater Exploration|Create an underwater storage facility.
+Ocean and Underwater Exploration|Build an underwater transportation network.
+Ocean and Underwater Exploration|Establish an ocean exploration checkpoint.
+Ocean and Underwater Exploration|Create an ocean mapping station.
+Ocean and Underwater Exploration|Build a coastal harbor.
+Ocean and Underwater Exploration|Build a large underwater city.
+Ocean and Underwater Exploration|Create a submerged museum.
+Ocean and Underwater Exploration|Build an underwater greenhouse.
+Ocean and Underwater Exploration|Establish a protected underwater garden.
+Ocean and Underwater Exploration|Create a large ocean monument-inspired structure.
+Ocean and Underwater Exploration|Build a coastal lighthouse.
+Ocean and Underwater Exploration|Establish a network of coastal settlements.
+Ocean and Underwater Exploration|Create an ocean expedition supply station.
+Ocean and Underwater Exploration|Build an underwater railway.
+Ocean and Underwater Exploration|Create a protected underwater passage.
+Ocean and Underwater Exploration|Explore a large coral reef.
+Ocean and Underwater Exploration|Document the natural features of a coral reef.
+Ocean and Underwater Exploration|Build a coastal resort.
+Ocean and Underwater Exploration|Create a large aquarium.
+Ocean and Underwater Exploration|Build an ocean observation tower.
+Ocean and Underwater Exploration|Establish an underwater research complex.
+Ocean and Underwater Exploration|Create a detailed ocean map.
+Ocean and Underwater Exploration|Build a large harbor district.
+Ocean and Underwater Exploration|Establish a network of ocean navigation markers.
+Ocean and Underwater Exploration|Explore multiple ocean structures.
+Ocean and Underwater Exploration|Build an underwater transportation hub.
+Ocean and Underwater Exploration|Create an ocean-themed headquarters.
+Ocean and Underwater Exploration|Establish a permanent ocean exploration base.
+Ocean and Underwater Exploration|Build a coastal trading town.
+Ocean and Underwater Exploration|Create a large ocean engineering project.
+Ocean and Underwater Exploration|Build a complete underwater settlement.
+Ocean and Underwater Exploration|Create a connected network of underwater stations.
+Ocean and Underwater Exploration|Complete a full ocean exploration campaign.
+Ocean and Underwater Exploration|Establish a large-scale ocean infrastructure network.
+Ocean and Underwater Exploration|Complete a legendary ocean expedition.
+Structures, Archaeology, and Discovery|Discover a Desert Pyramid.
+Structures, Archaeology, and Discovery|Explore a Desert Pyramid.
+Structures, Archaeology, and Discovery|Discover a Jungle Temple.
+Structures, Archaeology, and Discovery|Explore a Jungle Temple.
+Structures, Archaeology, and Discovery|Discover a Woodland Mansion.
+Structures, Archaeology, and Discovery|Explore a Woodland Mansion.
+Structures, Archaeology, and Discovery|Discover an Ancient City.
+Structures, Archaeology, and Discovery|Explore an Ancient City.
+Structures, Archaeology, and Discovery|Discover a Trail Ruins site.
+Structures, Archaeology, and Discovery|Explore a Trail Ruins site.
+Structures, Archaeology, and Discovery|Discover an Ancient Trail Ruins structure.
+Structures, Archaeology, and Discovery|Discover a ruined portal.
+Structures, Archaeology, and Discovery|Investigate a ruined portal.
+Structures, Archaeology, and Discovery|Discover a Pillager Outpost.
+Structures, Archaeology, and Discovery|Explore a Pillager Outpost.
+Structures, Archaeology, and Discovery|Discover a Swamp Hut.
+Structures, Archaeology, and Discovery|Explore a Swamp Hut.
+Structures, Archaeology, and Discovery|Discover a Witch-related landmark.
+Structures, Archaeology, and Discovery|Discover a buried treasure location.
+Structures, Archaeology, and Discovery|Locate and investigate a treasure map destination.
+Structures, Archaeology, and Discovery|Create a catalog of discovered structures.
+Structures, Archaeology, and Discovery|Build a museum containing discovered artifacts.
+Structures, Archaeology, and Discovery|Create a structure exploration journal.
+Structures, Archaeology, and Discovery|Map a collection of nearby structures.
+Structures, Archaeology, and Discovery|Establish an archaeological research base.
+Structures, Archaeology, and Discovery|Build a protected excavation site.
+Structures, Archaeology, and Discovery|Create a historical landmark display.
+Structures, Archaeology, and Discovery|Build a replica of a discovered structure.
+Structures, Archaeology, and Discovery|Restore a damaged generated structure.
+Structures, Archaeology, and Discovery|Create a museum dedicated to underground discoveries.
+Structures, Archaeology, and Discovery|Establish a network of archaeological checkpoints.
+Structures, Archaeology, and Discovery|Build a research station near a major structure.
+Structures, Archaeology, and Discovery|Create a map showing major discoveries.
+Structures, Archaeology, and Discovery|Document the layout of a large generated structure.
+Structures, Archaeology, and Discovery|Establish a treasure-hunting headquarters.
+Structures, Archaeology, and Discovery|Create a display of discovered rare items.
+Structures, Archaeology, and Discovery|Build a themed treasure vault.
+Structures, Archaeology, and Discovery|Create a historical exhibition.
+Structures, Archaeology, and Discovery|Establish a permanent structure research facility.
+Structures, Archaeology, and Discovery|Build a detailed replica of an ancient settlement.
+Structures, Archaeology, and Discovery|Create a world discovery archive.
+Structures, Archaeology, and Discovery|Build a monument to a major discovery.
+Structures, Archaeology, and Discovery|Establish a collection of mapped landmarks.
+Structures, Archaeology, and Discovery|Create a historical trail connecting multiple structures.
+Structures, Archaeology, and Discovery|Build an exploration center.
+Structures, Archaeology, and Discovery|Create a complete world landmark database.
+Structures, Archaeology, and Discovery|Establish an archaeological district.
+Structures, Archaeology, and Discovery|Build a large historical museum.
+Structures, Archaeology, and Discovery|Complete a major discovery and restoration project.
+Structures, Archaeology, and Discovery|Complete a world exploration archive.
+Travel and Transportation|Build a road connecting two settlements.
+Travel and Transportation|Create a large road network.
+Travel and Transportation|Build a highway.
+Travel and Transportation|Create a protected mountain road.
+Travel and Transportation|Build a road through a forest.
+Travel and Transportation|Create a road through a desert.
+Travel and Transportation|Build a bridge across a large river.
+Travel and Transportation|Build a bridge across a deep ravine.
+Travel and Transportation|Create a railway connecting two settlements.
+Travel and Transportation|Build a large railway station.
+Travel and Transportation|Create a railway network with multiple stops.
+Travel and Transportation|Build an underground railway.
+Travel and Transportation|Create a railway through a mountain.
+Travel and Transportation|Establish a minecart freight network.
+Travel and Transportation|Build a central transportation terminal.
+Travel and Transportation|Create a canal connecting two bodies of water.
+Travel and Transportation|Build a large canal network.
+Travel and Transportation|Create a harbor transportation system.
+Travel and Transportation|Build a ferry terminal.
+Travel and Transportation|Establish a network of travel checkpoints.
+Travel and Transportation|Build a highway rest stop.
+Travel and Transportation|Create a roadside supply station.
+Travel and Transportation|Build a mountain pass.
+Travel and Transportation|Establish a network of exploration towers.
+Travel and Transportation|Create a long-distance travel map.
+Travel and Transportation|Build a transportation hub between multiple biomes.
+Travel and Transportation|Establish a safe travel route between dimensions.
+Travel and Transportation|Create a network of connected bases.
+Travel and Transportation|Build a large suspension bridge network.
+Travel and Transportation|Create a transportation system for a large city.
+Travel and Transportation|Build a network of underground tunnels.
+Travel and Transportation|Create a protected travel route through a dangerous region.
+Travel and Transportation|Build a large mountain railway.
+Travel and Transportation|Establish a network of coastal roads.
+Travel and Transportation|Create a travel station in a remote biome.
+Travel and Transportation|Build a large transportation depot.
+Travel and Transportation|Establish a network of waypoints.
+Travel and Transportation|Create a complete world travel guide.
+Travel and Transportation|Build a large transportation interchange.
+Travel and Transportation|Establish a long-distance supply route.
+Travel and Transportation|Create a connected network of roads and railways.
+Travel and Transportation|Build a large central railway terminal.
+Travel and Transportation|Establish a transportation network between major landmarks.
+Travel and Transportation|Create a safe expedition route across a large region.
+Travel and Transportation|Build a complete city transportation network.
+Travel and Transportation|Create a world-spanning railway.
+Travel and Transportation|Establish a network of remote travel stations.
+Travel and Transportation|Build a large multi-dimension transportation hub.
+Travel and Transportation|Complete a major world transportation project.
+Travel and Transportation|Establish a complete world travel infrastructure network.
+Equipment, Crafting, and Enchanting|Create a complete equipment upgrade station.
+Equipment, Crafting, and Enchanting|Establish an organized tool storage system.
+Equipment, Crafting, and Enchanting|Create a dedicated armor storage room.
+Equipment, Crafting, and Enchanting|Build an enchanting room.
+Equipment, Crafting, and Enchanting|Build a large enchanting library.
+Equipment, Crafting, and Enchanting|Create a dedicated anvil workshop.
+Equipment, Crafting, and Enchanting|Establish a smithing workshop.
+Equipment, Crafting, and Enchanting|Build a complete potion brewing room.
+Equipment, Crafting, and Enchanting|Create an organized potion storage system.
+Equipment, Crafting, and Enchanting|Establish a renewable supply of crafting materials.
+Equipment, Crafting, and Enchanting|Create a crafting station in a remote outpost.
+Equipment, Crafting, and Enchanting|Build an equipment repair center.
+Equipment, Crafting, and Enchanting|Create a display of valuable equipment.
+Equipment, Crafting, and Enchanting|Establish an organized equipment preparation system.
+Equipment, Crafting, and Enchanting|Prepare a dedicated mining loadout.
+Equipment, Crafting, and Enchanting|Prepare a dedicated exploration loadout.
+Equipment, Crafting, and Enchanting|Prepare a dedicated building loadout.
+Equipment, Crafting, and Enchanting|Prepare a dedicated underwater loadout.
+Equipment, Crafting, and Enchanting|Prepare a dedicated Nether loadout.
+Equipment, Crafting, and Enchanting|Prepare a dedicated End loadout.
+Equipment, Crafting, and Enchanting|Create a backup equipment storage facility.
+Equipment, Crafting, and Enchanting|Establish a complete crafting material warehouse.
+Equipment, Crafting, and Enchanting|Build a dedicated smelting and processing complex.
+Equipment, Crafting, and Enchanting|Create an organized brewing supply station.
+Equipment, Crafting, and Enchanting|Establish an equipment replacement system.
+Equipment, Crafting, and Enchanting|Build a crafting workshop with multiple stations.
+Equipment, Crafting, and Enchanting|Create an equipment comparison display.
+Equipment, Crafting, and Enchanting|Establish a system for tracking equipment durability.
+Equipment, Crafting, and Enchanting|Build a large item display hall.
+Equipment, Crafting, and Enchanting|Create an organized rare-resource vault.
+Equipment, Crafting, and Enchanting|Establish a crafting supply distribution network.
+Equipment, Crafting, and Enchanting|Build a dedicated tool manufacturing-themed facility.
+Equipment, Crafting, and Enchanting|Create a large potion laboratory.
+Equipment, Crafting, and Enchanting|Establish a complete equipment management room.
+Equipment, Crafting, and Enchanting|Create an organized collection of crafted equipment.
+Equipment, Crafting, and Enchanting|Build a workshop connected to storage.
+Equipment, Crafting, and Enchanting|Establish an automated crafting-material supply system.
+Equipment, Crafting, and Enchanting|Create a dedicated expedition preparation center.
+Equipment, Crafting, and Enchanting|Build an advanced crafting headquarters.
+Equipment, Crafting, and Enchanting|Create a large equipment museum.
+Equipment, Crafting, and Enchanting|Establish a complete crafting and processing network.
+Equipment, Crafting, and Enchanting|Build a central equipment distribution center.
+Equipment, Crafting, and Enchanting|Create a dedicated rare-item storage vault.
+Equipment, Crafting, and Enchanting|Establish an equipment preparation system for long adventures.
+Equipment, Crafting, and Enchanting|Build a large multi-purpose workshop.
+Equipment, Crafting, and Enchanting|Create a fully organized crafting complex.
+Equipment, Crafting, and Enchanting|Establish a complete potion production facility.
+Equipment, Crafting, and Enchanting|Build an advanced equipment management headquarters.
+Equipment, Crafting, and Enchanting|Complete a major crafting infrastructure project.
+Equipment, Crafting, and Enchanting|Create a fully developed equipment and crafting center.
+Mobs and World Encounters|Document the different creatures encountered in a region.
+Mobs and World Encounters|Create a wildlife observation journal.
+Mobs and World Encounters|Build a safe creature observation area.
+Mobs and World Encounters|Establish a mob observation station.
+Mobs and World Encounters|Create a collection of mob information displays.
+Mobs and World Encounters|Build a natural-looking animal habitat.
+Mobs and World Encounters|Create a safe animal viewing enclosure.
+Mobs and World Encounters|Establish a protected animal sanctuary.
+Mobs and World Encounters|Build a creature-themed museum.
+Mobs and World Encounters|Create a map of creature encounter locations.
+Mobs and World Encounters|Document hostile creature encounter locations.
+Mobs and World Encounters|Build a safe nighttime observation station.
+Mobs and World Encounters|Establish a protected village animal area.
+Mobs and World Encounters|Create a creature research headquarters.
+Mobs and World Encounters|Build a natural habitat with multiple environmental sections.
+Mobs and World Encounters|Establish a safe creature photography location.
+Mobs and World Encounters|Create a display documenting unusual mob encounters.
+Mobs and World Encounters|Build a large creature-themed park.
+Mobs and World Encounters|Create a safe area for observing aquatic creatures.
+Mobs and World Encounters|Establish a creature observation network.
+Mobs and World Encounters|Build a mob-themed adventure museum.
+Mobs and World Encounters|Create a natural-looking habitat near a base.
+Mobs and World Encounters|Document the behavior of different creatures.
+Mobs and World Encounters|Establish a safe observation route through a biome.
+Mobs and World Encounters|Create a creature encyclopedia inside the base.
+Mobs and World Encounters|Build an educational creature exhibit.
+Mobs and World Encounters|Create a safe viewing area near a village.
+Mobs and World Encounters|Establish a protected creature habitat.
+Mobs and World Encounters|Document unusual creature interactions.
+Mobs and World Encounters|Build a creature-themed research laboratory.
+Mobs and World Encounters|Create a world creature encounter archive.
+Mobs and World Encounters|Establish a network of observation platforms.
+Mobs and World Encounters|Build an aquatic creature exhibit.
+Mobs and World Encounters|Create a creature-themed garden.
+Mobs and World Encounters|Establish a wildlife education center.
+Mobs and World Encounters|Document creature encounters across multiple biomes.
+Mobs and World Encounters|Build a large creature observation complex.
+Mobs and World Encounters|Create a natural-looking creature sanctuary.
+Mobs and World Encounters|Establish a creature research outpost.
+Mobs and World Encounters|Build a world creature discovery museum.
+Mobs and World Encounters|Create a complete creature encyclopedia.
+Mobs and World Encounters|Establish a protected habitat network.
+Mobs and World Encounters|Build a large wildlife observation park.
+Mobs and World Encounters|Create a creature encounter map.
+Mobs and World Encounters|Establish a complete creature documentation system.
+Mobs and World Encounters|Build a large educational nature center.
+Mobs and World Encounters|Create a complete wildlife research facility.
+Mobs and World Encounters|Document creature discoveries across the entire world.
+Mobs and World Encounters|Build a large creature-themed landmark.
+Mobs and World Encounters|Complete a world wildlife research project.
+Survival Challenges and Expeditions|Complete a long-distance expedition without returning to the main base until the objective is finished.
+Survival Challenges and Expeditions|Establish a temporary base in a remote biome.
+Survival Challenges and Expeditions|Complete an expedition using only prepared supplies.
+Survival Challenges and Expeditions|Explore a region without using an existing road.
+Survival Challenges and Expeditions|Discover a new location and establish a waypoint.
+Survival Challenges and Expeditions|Complete a journey through multiple biomes.
+Survival Challenges and Expeditions|Establish a remote supply station.
+Survival Challenges and Expeditions|Build a temporary wilderness shelter.
+Survival Challenges and Expeditions|Complete a cave expedition with a mapped return route.
+Survival Challenges and Expeditions|Explore an unfamiliar region and document its landmarks.
+Survival Challenges and Expeditions|Establish a remote emergency shelter network.
+Survival Challenges and Expeditions|Complete a journey between several settlements.
+Survival Challenges and Expeditions|Build a temporary mountain expedition camp.
+Survival Challenges and Expeditions|Establish a desert expedition station.
+Survival Challenges and Expeditions|Complete a long-distance coastal expedition.
+Survival Challenges and Expeditions|Build a remote forest outpost.
+Survival Challenges and Expeditions|Complete an expedition with limited inventory space.
+Survival Challenges and Expeditions|Establish a remote underground checkpoint.
+Survival Challenges and Expeditions|Complete a journey using only a planned transportation route.
+Survival Challenges and Expeditions|Build a wilderness navigation station.
+Survival Challenges and Expeditions|Complete a multi-stage resource expedition.
+Survival Challenges and Expeditions|Establish an expedition base in a difficult location.
+Survival Challenges and Expeditions|Complete a world exploration trip with documented discoveries.
+Survival Challenges and Expeditions|Build a remote mountain supply station.
+Survival Challenges and Expeditions|Complete an expedition through multiple cave systems.
+Survival Challenges and Expeditions|Establish a network of emergency supply locations.
+Survival Challenges and Expeditions|Complete a trip to a distant generated structure.
+Survival Challenges and Expeditions|Build a remote coastal shelter.
+Survival Challenges and Expeditions|Complete an expedition across a large ocean region.
+Survival Challenges and Expeditions|Establish a remote Nether supply station.
+Survival Challenges and Expeditions|Complete a multi-dimension exploration campaign.
+Survival Challenges and Expeditions|Create a full expedition planning system.
+Survival Challenges and Expeditions|Complete a journey between the Overworld, Nether, and End.
+Survival Challenges and Expeditions|Establish a chain of remote exploration camps.
+Survival Challenges and Expeditions|Complete a long-distance trip using multiple transport methods.
+Survival Challenges and Expeditions|Build a remote exploration headquarters.
+Survival Challenges and Expeditions|Complete an expedition that discovers several new landmarks.
+Survival Challenges and Expeditions|Establish a remote base with organized supplies.
+Survival Challenges and Expeditions|Complete a large region-mapping expedition.
+Survival Challenges and Expeditions|Create a permanent network of wilderness shelters.
+Survival Challenges and Expeditions|Complete an expedition with a detailed written report.
+Survival Challenges and Expeditions|Establish a remote research camp.
+Survival Challenges and Expeditions|Complete a journey to a previously unexplored region.
+Survival Challenges and Expeditions|Create a network of safe expedition routes.
+Survival Challenges and Expeditions|Complete a multi-stage survival adventure.
+Survival Challenges and Expeditions|Build a remote exploration settlement.
+Survival Challenges and Expeditions|Establish a complete wilderness support network.
+Survival Challenges and Expeditions|Complete a major long-distance exploration campaign.
+Survival Challenges and Expeditions|Create a world-spanning expedition archive.
+Survival Challenges and Expeditions|Complete the ultimate survival expedition.
+Collections and Museums|Create a complete mineral display museum.
+Collections and Museums|Build a flower collection garden.
+Collections and Museums|Create a building-material exhibition.
+Collections and Museums|Build a rare-item museum.
+Collections and Museums|Create a historical structure replica museum.
+Collections and Museums|Build a transportation history museum.
+Collections and Museums|Create a redstone invention museum.
+Collections and Museums|Build a creature discovery museum.
+Collections and Museums|Create an ocean discovery exhibition.
+Collections and Museums|Build a Nether discovery exhibition.
+Collections and Museums|Create an End discovery exhibition.
+Collections and Museums|Build an archaeological artifact museum.
+Collections and Museums|Create a world exploration gallery.
+Collections and Museums|Build a map collection room.
+Collections and Museums|Create a banner exhibition hall.
+Collections and Museums|Build an armor display gallery.
+Collections and Museums|Create a tool collection display.
+Collections and Museums|Build a potion exhibition room.
+Collections and Museums|Create a building styles gallery.
+Collections and Museums|Build a large art gallery.
+Collections and Museums|Create a collection of maps documenting different regions.
+Collections and Museums|Build a room displaying major exploration achievements.
+Collections and Museums|Create a complete world landmark exhibition.
+Collections and Museums|Build a collection of miniature structures.
+Collections and Museums|Create a museum of transportation inventions.
+Collections and Museums|Build a collection of redstone demonstrations.
+Collections and Museums|Create a large historical timeline display.
+Collections and Museums|Build a collection of rare discoveries.
+Collections and Museums|Create a world biome exhibition.
+Collections and Museums|Build a collection of decorative gardens.
+Collections and Museums|Create an underground discovery museum.
+Collections and Museums|Build a collection of architectural models.
+Collections and Museums|Create an exploration trophy room.
+Collections and Museums|Build a large world history center.
+Collections and Museums|Create a collection of expedition journals.
+Collections and Museums|Build a complete crafting history exhibit.
+Collections and Museums|Create a collection of village models.
+Collections and Museums|Build a world structure display hall.
+Collections and Museums|Create a large natural history museum.
+Collections and Museums|Build an exhibition documenting major adventures.
+Collections and Museums|Create a complete map archive.
+Collections and Museums|Build a collection of unique base designs.
+Collections and Museums|Create a museum dedicated to engineering projects.
+Collections and Museums|Build a collection of underwater discoveries.
+Collections and Museums|Create a collection of dimension-themed displays.
+Collections and Museums|Build a large discovery center.
+Collections and Museums|Create a complete world achievement exhibition.
+Collections and Museums|Build a museum combining history, nature, and technology.
+Collections and Museums|Create a complete collection archive.
+Collections and Museums|Establish the ultimate Minecraft discovery museum.
+Exploration and Cartography|Map the entire area surrounding the main base.
+Exploration and Cartography|Create a regional map collection.
+Exploration and Cartography|Discover the boundaries of a large landmass.
+Exploration and Cartography|Map a large coastline.
+Exploration and Cartography|Document a major river system.
+Exploration and Cartography|Map a mountain range.
+Exploration and Cartography|Create a detailed map of a desert region.
+Exploration and Cartography|Map a large forest region.
+Exploration and Cartography|Document a network of caves.
+Exploration and Cartography|Create a map of nearby settlements.
+Exploration and Cartography|Map a large ocean region.
+Exploration and Cartography|Create a detailed map of a jungle.
+Exploration and Cartography|Map a swamp region.
+Exploration and Cartography|Document a frozen landscape.
+Exploration and Cartography|Map a large badlands region.
+Exploration and Cartography|Create a map of important resource locations.
+Exploration and Cartography|Document all discovered generated structures in a region.
+Exploration and Cartography|Create a map of transportation routes.
+Exploration and Cartography|Establish a permanent cartography room.
+Exploration and Cartography|Build a large world map wall.
+Exploration and Cartography|Create a map-based navigation center.
+Exploration and Cartography|Document the locations of major landmarks.
+Exploration and Cartography|Create a map of connected bases.
+Exploration and Cartography|Map a large underground network.
+Exploration and Cartography|Document the location of multiple portals.
+Exploration and Cartography|Create a map of the Nether.
+Exploration and Cartography|Create a map of the End.
+Exploration and Cartography|Build a large exploration command center.
+Exploration and Cartography|Establish a regional waypoint network.
+Exploration and Cartography|Create a map showing different biome boundaries.
+Exploration and Cartography|Document natural terrain formations.
+Exploration and Cartography|Create a complete map of a large island.
+Exploration and Cartography|Establish a world exploration database.
+Exploration and Cartography|Create a map of discovered villages.
+Exploration and Cartography|Document major travel routes.
+Exploration and Cartography|Create a map of ocean structures.
+Exploration and Cartography|Build a map display for a remote outpost.
+Exploration and Cartography|Establish a world navigation headquarters.
+Exploration and Cartography|Create a map of major underground discoveries.
+Exploration and Cartography|Document a large region using multiple maps.
+Exploration and Cartography|Create a complete dimension travel atlas.
+Exploration and Cartography|Establish a permanent exploration archive.
+Exploration and Cartography|Build a world map gallery.
+Exploration and Cartography|Document all known exploration checkpoints.
+Exploration and Cartography|Create a complete map of a major continent.
+Exploration and Cartography|Establish a connected network of cartography stations.
+Exploration and Cartography|Build a large-scale world navigation system.
+Exploration and Cartography|Complete a detailed world atlas.
+Exploration and Cartography|Create a complete world exploration database with verified locations.
+Exploration and Cartography|Finish a complete cartography campaign.
+Industry and Infrastructure|Build a large industrial factory.
+Industry and Infrastructure|Create a central resource processing plant.
+Industry and Infrastructure|Build a large warehouse district.
+Industry and Infrastructure|Establish a resource distribution network.
+Industry and Infrastructure|Create a central logistics headquarters.
+Industry and Infrastructure|Build an automated production facility.
+Industry and Infrastructure|Create a large material sorting center.
+Industry and Infrastructure|Build a fuel processing facility.
+Industry and Infrastructure|Establish a large smelting complex.
+Industry and Infrastructure|Create a transportation and logistics depot.
+Industry and Infrastructure|Build a large industrial railway station.
+Industry and Infrastructure|Establish a connected network of factories.
+Industry and Infrastructure|Create an industrial storage district.
+Industry and Infrastructure|Build a large workshop complex.
+Industry and Infrastructure|Establish a central power-themed facility.
+Industry and Infrastructure|Build a water management network.
+Industry and Infrastructure|Create a large irrigation infrastructure project.
+Industry and Infrastructure|Build a city-wide lighting network.
+Industry and Infrastructure|Establish a large underground utility network.
+Industry and Infrastructure|Create a connected network of industrial buildings.
+Industry and Infrastructure|Build a large manufacturing-themed district.
+Industry and Infrastructure|Establish an automated material distribution center.
+Industry and Infrastructure|Create a large construction supply depot.
+Industry and Infrastructure|Build a large cargo harbor.
+Industry and Infrastructure|Establish a resource transportation network.
+Industry and Infrastructure|Create an industrial research center.
+Industry and Infrastructure|Build a large mechanical engineering facility.
+Industry and Infrastructure|Establish a central infrastructure control room.
+Industry and Infrastructure|Create a large automated storage complex.
+Industry and Infrastructure|Build a city-wide minecart logistics network.
+Industry and Infrastructure|Establish a large-scale farming supply network.
+Industry and Infrastructure|Create an interconnected factory system.
+Industry and Infrastructure|Build a large industrial headquarters.
+Industry and Infrastructure|Establish a remote industrial outpost.
+Industry and Infrastructure|Create a complete resource supply chain.
+Industry and Infrastructure|Build a large processing and storage district.
+Industry and Infrastructure|Establish an automated transportation network.
+Industry and Infrastructure|Create a major industrial development plan.
+Industry and Infrastructure|Build a large infrastructure maintenance center.
+Industry and Infrastructure|Establish a world-wide resource logistics network.
+Industry and Infrastructure|Create a large-scale industrial city.
+Industry and Infrastructure|Build a connected system of resource facilities.
+Industry and Infrastructure|Establish a complete automated production network.
+Industry and Infrastructure|Create a large infrastructure showcase.
+Industry and Infrastructure|Build a major industrial transportation hub.
+Industry and Infrastructure|Establish a complete utility and logistics network.
+Industry and Infrastructure|Create a fully connected industrial district.
+Industry and Infrastructure|Build a large-scale manufacturing complex.
+Industry and Infrastructure|Complete a major world infrastructure project.
+Industry and Infrastructure|Establish a complete industrial civilization.
+Cities and Mega Projects|Build a complete modern city.
+Cities and Mega Projects|Build a complete medieval city.
+Cities and Mega Projects|Build a complete futuristic city.
+Cities and Mega Projects|Build a large coastal metropolis.
+Cities and Mega Projects|Build a large mountain city.
+Cities and Mega Projects|Build a large underground metropolis.
+Cities and Mega Projects|Build a floating city.
+Cities and Mega Projects|Build a large island capital.
+Cities and Mega Projects|Create a complete city road system.
+Cities and Mega Projects|Establish a complete city railway system.
+Cities and Mega Projects|Build a large city center.
+Cities and Mega Projects|Create a complete residential district.
+Cities and Mega Projects|Build a commercial district.
+Cities and Mega Projects|Create an industrial district.
+Cities and Mega Projects|Build an entertainment district.
+Cities and Mega Projects|Create a large public transportation system.
+Cities and Mega Projects|Build a complete city park network.
+Cities and Mega Projects|Create a large city waterfront.
+Cities and Mega Projects|Build a large city harbor.
+Cities and Mega Projects|Establish a complete city utility network.
+Cities and Mega Projects|Build a city-wide lighting system.
+Cities and Mega Projects|Create a complete city map.
+Cities and Mega Projects|Build a large city airport.
+Cities and Mega Projects|Create a city-wide underground railway.
+Cities and Mega Projects|Build a large city stadium.
+Cities and Mega Projects|Create a complete city university campus.
+Cities and Mega Projects|Build a large city museum district.
+Cities and Mega Projects|Create a city-wide pedestrian walkway network.
+Cities and Mega Projects|Build a large city government center.
+Cities and Mega Projects|Create a complete city shopping district.
+Cities and Mega Projects|Build a large city hotel district.
+Cities and Mega Projects|Establish a complete city logistics network.
+Cities and Mega Projects|Build a large city transportation interchange.
+Cities and Mega Projects|Create a city-wide water feature network.
+Cities and Mega Projects|Build a large city science and research district.
+Cities and Mega Projects|Create a large city cultural district.
+Cities and Mega Projects|Establish a complete city emergency shelter network.
+Cities and Mega Projects|Build a large city monument.
+Cities and Mega Projects|Create a connected network of city neighborhoods.
+Cities and Mega Projects|Establish a complete city construction plan.
+Cities and Mega Projects|Build a large city waterfront district.
+Cities and Mega Projects|Create a large city industrial port.
+Cities and Mega Projects|Build a complete city underground infrastructure network.
+Cities and Mega Projects|Establish a large city public services district.
+Cities and Mega Projects|Create a complete city-wide navigation system.
+Cities and Mega Projects|Build a large multi-district metropolis.
+Cities and Mega Projects|Establish a complete city transportation and logistics network.
+Cities and Mega Projects|Create a large-scale city expansion project.
+Cities and Mega Projects|Build a complete world-class Minecraft metropolis.
+Cities and Mega Projects|Finish a massive city-building campaign.
+Legendary Adventures and Long-Term Goals|Establish a permanent base in every major dimension.
+Legendary Adventures and Long-Term Goals|Create a network connecting all major settlements.
+Legendary Adventures and Long-Term Goals|Discover and document a large number of unique structures.
+Legendary Adventures and Long-Term Goals|Create a complete world exploration headquarters.
+Legendary Adventures and Long-Term Goals|Build a massive interconnected underground city.
+Legendary Adventures and Long-Term Goals|Establish a world-spanning railway system.
+Legendary Adventures and Long-Term Goals|Build a major transportation network across multiple dimensions.
+Legendary Adventures and Long-Term Goals|Create a complete collection of mapped regions.
+Legendary Adventures and Long-Term Goals|Build a large monument documenting the world's history.
+Legendary Adventures and Long-Term Goals|Establish a complete network of remote bases.
+Legendary Adventures and Long-Term Goals|Create a large interconnected system of automated farms.
+Legendary Adventures and Long-Term Goals|Build a massive industrial production network.
+Legendary Adventures and Long-Term Goals|Create a complete world-wide logistics system.
+Legendary Adventures and Long-Term Goals|Establish a large network of ocean research stations.
+Legendary Adventures and Long-Term Goals|Build a complete network of Nether outposts.
+Legendary Adventures and Long-Term Goals|Establish a large network of End exploration stations.
+Legendary Adventures and Long-Term Goals|Create a world-wide network of navigation checkpoints.
+Legendary Adventures and Long-Term Goals|Build a major structure connecting multiple biomes.
+Legendary Adventures and Long-Term Goals|Create a complete network of underground transportation.
+Legendary Adventures and Long-Term Goals|Establish a major settlement in a remote region.
+Legendary Adventures and Long-Term Goals|Build a massive multi-dimensional museum.
+Legendary Adventures and Long-Term Goals|Create a complete world history archive.
+Legendary Adventures and Long-Term Goals|Establish a complete network of agricultural settlements.
+Legendary Adventures and Long-Term Goals|Build a large network of connected cities.
+Legendary Adventures and Long-Term Goals|Create a complete world infrastructure plan.
+Legendary Adventures and Long-Term Goals|Establish a world-wide network of storage facilities.
+Legendary Adventures and Long-Term Goals|Build a massive central headquarters.
+Legendary Adventures and Long-Term Goals|Create a large interconnected network of research facilities.
+Legendary Adventures and Long-Term Goals|Establish a complete world exploration and discovery archive.
+Legendary Adventures and Long-Term Goals|Build a massive multi-biome civilization.
+Legendary Adventures and Long-Term Goals|Complete a long-term project connecting every major base.
+Legendary Adventures and Long-Term Goals|Create a world-wide transportation and trading network.
+Legendary Adventures and Long-Term Goals|Establish a large network of automated resource facilities.
+Legendary Adventures and Long-Term Goals|Build a complete multi-dimension infrastructure system.
+Legendary Adventures and Long-Term Goals|Create a massive world map and discovery center.
+Legendary Adventures and Long-Term Goals|Establish a complete world-wide settlement network.
+Legendary Adventures and Long-Term Goals|Build a massive interconnected city system.
+Legendary Adventures and Long-Term Goals|Create a complete world engineering showcase.
+Legendary Adventures and Long-Term Goals|Establish a complete network of expedition headquarters.
+Legendary Adventures and Long-Term Goals|Build a large world-wide museum and archive.
+Legendary Adventures and Long-Term Goals|Complete a massive multi-stage exploration campaign.
+Legendary Adventures and Long-Term Goals|Create a complete world civilization with connected settlements.
+Legendary Adventures and Long-Term Goals|Build a massive multi-dimensional transportation system.
+Legendary Adventures and Long-Term Goals|Establish a complete network of resource production and storage.
+Legendary Adventures and Long-Term Goals|Complete a world-wide architecture and infrastructure campaign.
+Legendary Adventures and Long-Term Goals|Create a complete world-wide exploration and mapping system.
+Legendary Adventures and Long-Term Goals|Build a massive connected network of cities, bases, and outposts.
+Legendary Adventures and Long-Term Goals|Complete a world-wide engineering and automation campaign.
+Legendary Adventures and Long-Term Goals|Establish a fully developed Minecraft civilization.
+Legendary Adventures and Long-Term Goals|Complete the ultimate AI Hands world adventure.
